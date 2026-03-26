@@ -1,4 +1,5 @@
 import 'package:first_flutter_application/core/dependencies/dependency_injection.dart';
+import 'package:first_flutter_application/core/utils/string_utils.dart';
 import 'package:first_flutter_application/features/animes/domain/utils/season_utils.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/seasons_animes_cubit.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/trending_animes_cubit.dart';
@@ -34,7 +35,7 @@ class AnimesPage extends StatelessWidget {
         ),
       ],
       child: Scaffold(
-        appBar: AppBar(title: const Text('Animes')),
+        appBar: AppBar(title: const Text('Animes', style: TextStyle(fontWeight: FontWeight.bold))),
         body: SafeArea(
           child: SingleChildScrollView(
             child: Column(
@@ -51,8 +52,7 @@ class AnimesPage extends StatelessWidget {
                   builder: (context, state) {
                     final season = SeasonUtils.getCurrentSeason();
                     final year = SeasonUtils.getCurrentYear();
-                    final seasonName =
-                        season.name[0].toUpperCase() + season.name.substring(1);
+                    final seasonName = StringUtils.capitalize(season.name);
                     final title = '$seasonName $year Anime';
                     return AnimeListWidget(state: state, title: title);
                   },

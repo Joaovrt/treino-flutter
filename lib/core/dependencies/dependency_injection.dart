@@ -6,6 +6,7 @@ import 'package:first_flutter_application/features/animes/domain/repositories/an
 import 'package:first_flutter_application/features/animes/domain/usecases/get_animes_seasons_usecase.dart';
 import 'package:first_flutter_application/features/animes/domain/usecases/get_animes_usecase.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/animes_catalog_cubit.dart';
+import 'package:first_flutter_application/features/animes/presentation/cubits/seasons_animes_catalog_cubit.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/seasons_animes_cubit.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/trending_animes_cubit.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/top_animes_cubit.dart';
@@ -28,4 +29,5 @@ void setup(){
   getIt.registerFactory<UpcomingAnimesCubit>(() => UpcomingAnimesCubit(getAnimesUseCase: getIt<GetAnimesUseCase>()));
   getIt.registerFactory<SeasonsAnimesCubit>(() => SeasonsAnimesCubit(getAnimesSeasonsUseCase: getIt<GetAnimesSeasonsUseCase>()));
   getIt.registerFactory<AnimesCatalogCubit>(() => AnimesCatalogCubit(getAnimesUseCase: getIt<GetAnimesUseCase>()));
+  getIt.registerFactory<SeasonsAnimesCatalogCubit>(() => SeasonsAnimesCatalogCubit(getAnimesSeasonsUseCase: getIt<GetAnimesSeasonsUseCase>()));
 }

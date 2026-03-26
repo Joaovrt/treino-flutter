@@ -1,6 +1,7 @@
 import 'package:first_flutter_application/features/animes/presentation/cubits/animes_state.dart';
 import 'package:first_flutter_application/features/animes/presentation/widgets/anime_card_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class AnimeListWidget extends StatelessWidget {
   final AnimesState state;
@@ -12,23 +13,38 @@ class AnimeListWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final header = Padding(
       padding: EdgeInsets.only(left: 10, right: 5, top: 8, bottom: 8),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
+      child: InkWell(
+        onTap: () {
+          if (title == 'Trending Anime') {
+            context.push('/catalog/trending');
+          } else if (title == 'Top Anime') {
+            context.push('/catalog/top');
+          } else if (title == 'Popular Anime') {
+            context.push('/catalog/popular');
+          } else if (title == 'Upcoming Anime') {
+            context.push('/catalog/upcoming');
+          } else if (title.contains('Anime')) {
+            context.push('/seasons-catalog');
+          }
+        },
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              title,
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-          ),
-          Row(
-            children: [
-              Text('View All'),
-              Icon(Icons.chevron_right),
-            ],
-          ),
-        ],
+            Row(
+              children: [
+                Text('View All'),
+                Icon(Icons.chevron_right),
+              ],
+            ),
+          ],
+        ),
       ),
     );
 
@@ -42,10 +58,11 @@ class AnimeListWidget extends StatelessWidget {
       final loadedState = state as AnimesLoadedState;
       content = SizedBox(
         height: 375,
-        child: ListView.builder(
+        child: ListView.separated(
           scrollDirection: Axis.horizontal,
           padding: EdgeInsets.only(left: 10),
           itemCount: loadedState.animes.length,
+          separatorBuilder: (context, index) => SizedBox(width: 10),
           itemBuilder: (context, index) {
             final anime = loadedState.animes[index];
             return AnimeCardWidget(anime: anime);
