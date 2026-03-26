@@ -2,25 +2,30 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 
 class ApiRateLimiterInterceptor extends Interceptor {
-  final int maxRequestsPerSecond;
+  final int maxRequests;
+  final int seconds;
   final List<DateTime> _requestTimes = [];
 
-  ApiRateLimiterInterceptor({required this.maxRequestsPerSecond});
+  ApiRateLimiterInterceptor({required this.maxRequests, required this.seconds});
 
   @override
-  void onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
+  void onRequest(
+    RequestOptions options,
+    RequestInterceptorHandler handler,
+  ) async {
     final now = DateTime.now();
 
-    _requestTimes.removeWhere((time) => now.difference(time).inSeconds >= 1);
+    _requestTimes.removeWhere(
+      (time) => now.difference(time).inSeconds >= seconds,
+    );
 
-    if (_requestTimes.length >= maxRequestsPerSecond) {
+    if (_requestTimes.length >= maxRequests) {
       final oldestRequest = _requestTimes.first;
-      final timeSinceOldest = now.difference(oldestRequest).inMilliseconds;
-      final minInterval = 1000 ~/ maxRequestsPerSecond;
-      final delay = minInterval - timeSinceOldest;
+      final timeToWait =
+          Duration(seconds: seconds) - now.difference(oldestRequest);
 
-      if (delay > 0) {
-        await Future.delayed(Duration(milliseconds: delay));
+      if (timeToWait > Duration.zero) {
+        await Future.delayed(timeToWait);
       }
     }
 

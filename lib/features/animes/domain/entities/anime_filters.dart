@@ -75,6 +75,22 @@ class AnimeSeasonFilters {
       if (page != null) 'page': page.toString(),
     };
   }
+
+  AnimeSeasonFilters copyWith({
+    int? year,
+    Season? season,
+    bool? continuing,
+    AnimeType? type,
+    int? page,
+  }) {
+    return AnimeSeasonFilters(
+      year: year ?? this.year,
+      season: season ?? this.season,
+      continuing: continuing ?? this.continuing,
+      type: type ?? this.type,
+      page: page ?? this.page,
+    );
+  }
 }
 
 class AnimeFilters {
@@ -115,5 +131,31 @@ class AnimeFilters {
       if (endDate != null) 'end_date': endDate,
       if (page != null) 'page': page.toString(),
     };
+  }
+
+  AnimeFilters copyWith({
+    String? q,
+    AnimeType? type,
+    double? minScore,
+    double? maxScore,
+    AnimeStatus? status,
+    AnimeOrderBy? orderBy,
+    AnimeSort? sort,
+    String? startDate,
+    String? endDate,
+    int? page,
+  }) {
+    return AnimeFilters(
+      q: q ?? this.q,
+      type: type ?? this.type,
+      minScore: minScore ?? this.minScore,
+      maxScore: maxScore ?? this.maxScore,
+      status: status ?? this.status,
+      orderBy: orderBy ?? this.orderBy,
+      sort: sort ?? this.sort,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      page: page ?? this.page,
+    );
   }
 }

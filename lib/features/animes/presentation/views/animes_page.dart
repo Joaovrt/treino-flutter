@@ -1,11 +1,9 @@
 import 'package:first_flutter_application/core/dependencies/dependency_injection.dart';
 import 'package:first_flutter_application/core/utils/string_utils.dart';
+import 'package:first_flutter_application/features/animes/domain/entities/anime_filters.dart';
 import 'package:first_flutter_application/features/animes/domain/utils/season_utils.dart';
-import 'package:first_flutter_application/features/animes/presentation/cubits/seasons_animes_cubit.dart';
-import 'package:first_flutter_application/features/animes/presentation/cubits/trending_animes_cubit.dart';
-import 'package:first_flutter_application/features/animes/presentation/cubits/top_animes_cubit.dart';
-import 'package:first_flutter_application/features/animes/presentation/cubits/popular_animes_cubit.dart';
-import 'package:first_flutter_application/features/animes/presentation/cubits/upcoming_animes_cubit.dart';
+import 'package:first_flutter_application/features/animes/presentation/cubits/animes_cubit.dart';
+import 'package:first_flutter_application/features/animes/presentation/cubits/animes_seasons_cubit.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/animes_state.dart';
 import 'package:first_flutter_application/features/animes/presentation/widgets/anime_list_widget.dart';
 import 'package:flutter/material.dart';
@@ -16,23 +14,37 @@ class AnimesPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final trendingCubit = getIt<AnimesCubit>()..fetchAnimes(AnimeFilters(
+      status: AnimeStatus.airing,
+      orderBy: AnimeOrderBy.score,
+      sort: AnimeSort.desc,
+    ));
+    final seasonsCubit = getIt<AnimesSeasonsCubit>()..fetchAnimes(AnimeSeasonFilters(
+      year: SeasonUtils.getCurrentYear(),
+      season: SeasonUtils.getCurrentSeason(),
+      continuing: false,
+    ));
+    final topCubit = getIt<AnimesCubit>()..fetchAnimes(AnimeFilters(
+      orderBy: AnimeOrderBy.score,
+      sort: AnimeSort.desc,
+    ));
+    final popularCubit = getIt<AnimesCubit>()..fetchAnimes(AnimeFilters(
+      orderBy: AnimeOrderBy.members,
+      sort: AnimeSort.desc,
+    ));
+    final upcomingCubit = getIt<AnimesCubit>()..fetchAnimes(AnimeFilters(
+      status: AnimeStatus.upcoming,
+      orderBy: AnimeOrderBy.members,
+      sort: AnimeSort.desc,
+    ));
+
     return MultiBlocProvider(
       providers: [
-        BlocProvider(
-          create: (context) => getIt<TrendingAnimesCubit>()..fetchAnimes(),
-        ),
-        BlocProvider(
-          create: (context) => getIt<SeasonsAnimesCubit>()..fetchAnimes(),
-        ),
-        BlocProvider(
-          create: (context) => getIt<TopAnimesCubit>()..fetchAnimes(),
-        ),
-        BlocProvider(
-          create: (context) => getIt<PopularAnimesCubit>()..fetchAnimes(),
-        ),
-        BlocProvider(
-          create: (context) => getIt<UpcomingAnimesCubit>()..fetchAnimes(),
-        ),
+        BlocProvider.value(value: trendingCubit),
+        BlocProvider.value(value: seasonsCubit),
+        BlocProvider.value(value: topCubit),
+        BlocProvider.value(value: popularCubit),
+        BlocProvider.value(value: upcomingCubit),
       ],
       child: Scaffold(
         appBar: AppBar(title: const Text('Animes', style: TextStyle(fontWeight: FontWeight.bold))),
@@ -40,7 +52,8 @@ class AnimesPage extends StatelessWidget {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                BlocBuilder<TrendingAnimesCubit, AnimesState>(
+                BlocBuilder<AnimesCubit, AnimesState>(
+                  bloc: trendingCubit,
                   builder: (context, state) {
                     return AnimeListWidget(
                       state: state,
@@ -48,7 +61,8 @@ class AnimesPage extends StatelessWidget {
                     );
                   },
                 ),
-                BlocBuilder<SeasonsAnimesCubit, AnimesState>(
+                BlocBuilder<AnimesSeasonsCubit, AnimesState>(
+                  bloc: seasonsCubit,
                   builder: (context, state) {
                     final season = SeasonUtils.getCurrentSeason();
                     final year = SeasonUtils.getCurrentYear();
@@ -57,12 +71,14 @@ class AnimesPage extends StatelessWidget {
                     return AnimeListWidget(state: state, title: title);
                   },
                 ),
-                BlocBuilder<TopAnimesCubit, AnimesState>(
+                BlocBuilder<AnimesCubit, AnimesState>(
+                  bloc: topCubit,
                   builder: (context, state) {
                     return AnimeListWidget(state: state, title: 'Top Anime');
                   },
                 ),
-                BlocBuilder<PopularAnimesCubit, AnimesState>(
+                BlocBuilder<AnimesCubit, AnimesState>(
+                  bloc: popularCubit,
                   builder: (context, state) {
                     return AnimeListWidget(
                       state: state,
@@ -70,7 +86,8 @@ class AnimesPage extends StatelessWidget {
                     );
                   },
                 ),
-                BlocBuilder<UpcomingAnimesCubit, AnimesState>(
+                BlocBuilder<AnimesCubit, AnimesState>(
+                  bloc: upcomingCubit,
                   builder: (context, state) {
                     return AnimeListWidget(
                       state: state,

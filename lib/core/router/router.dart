@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:first_flutter_application/features/animes/presentation/views/animes_page.dart';
 import 'package:first_flutter_application/features/animes/presentation/views/animes_catalog_page.dart';
-import 'package:first_flutter_application/features/animes/presentation/views/seasons_animes_catalog_page.dart';
+import 'package:first_flutter_application/features/animes/presentation/views/animes_seasons_catalog_page.dart';
 
 final GoRouter router = GoRouter(
   routes: [
@@ -15,7 +15,7 @@ final GoRouter router = GoRouter(
     ),
     GoRoute(
       path: '/seasons-catalog',
-      builder: (context, state) => const SeasonsAnimesCatalogPage(),
+      builder: (context, state) => const AnimesSeasonsCatalogPage(),
     ),
   ],
 );

@@ -12,6 +12,7 @@ class AnimesRemoteDatasource {
     try {
       final queryParams = {
         'sfw': 'true',
+        'limit': 25,
         ...?filters?.toQueryParams(),
       };
       final response = await dio.get(
@@ -32,6 +33,7 @@ class AnimesRemoteDatasource {
     try {
       final queryParams = {
         'sfw': 'true',
+        'limit': 25,
         ...filters.toQueryParams(),
       };
       final response = await dio.get(

@@ -1,7 +1,7 @@
 import 'package:first_flutter_application/core/dependencies/dependency_injection.dart';
 import 'package:first_flutter_application/core/utils/string_utils.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_filters.dart';
-import 'package:first_flutter_application/features/animes/presentation/cubits/animes_catalog_cubit.dart';
+import 'package:first_flutter_application/features/animes/presentation/cubits/animes_cubit.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/animes_state.dart';
 import 'package:first_flutter_application/features/animes/presentation/widgets/animes_catalog_list_widget.dart';
 import 'package:flutter/material.dart';
@@ -46,11 +46,14 @@ class AnimesCatalogPage extends StatelessWidget {
     final filters = _getFiltersForType(type);
 
     return BlocProvider(
-      create: (context) => getIt<AnimesCatalogCubit>()..fetchAnimes(filters),
+      create: (context) => getIt<AnimesCubit>()..fetchAnimes(filters),
       child: Scaffold(
         appBar: AppBar(title: Text('${StringUtils.capitalize(type)} Animes', style: const TextStyle(fontWeight: FontWeight.bold))),
-        body: BlocBuilder<AnimesCatalogCubit, AnimesState>(
-          builder: (context, state) => AnimesCatalogListWidget(state: state),
+        body: BlocBuilder<AnimesCubit, AnimesState>(
+          builder: (context, state) => AnimesCatalogListWidget(
+            state: state,
+            onLoadMore: () => context.read<AnimesCubit>().loadMore(),
+          ),
         ),
       ),
     );

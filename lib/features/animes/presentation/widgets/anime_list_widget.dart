@@ -61,10 +61,10 @@ class AnimeListWidget extends StatelessWidget {
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           padding: EdgeInsets.symmetric(horizontal: 10),
-          itemCount: loadedState.animesResponse.data.length,
+          itemCount: loadedState.animes.length,
           separatorBuilder: (context, index) => SizedBox(width: 10),
           itemBuilder: (context, index) {
-            final anime = loadedState.animesResponse.data[index];
+            final anime = loadedState.animes[index];
             return AnimeCardWidget(anime: anime);
           },
         ),
