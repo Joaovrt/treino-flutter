@@ -71,7 +71,7 @@ class AnimeSeasonFilters {
   Map<String, dynamic> toQueryParams() {
     return {
       'continuing': continuing.toString(),
-      if (type != null) 'type': type!.value,
+      if (type != null) 'filter': type!.value,
       if (page != null) 'page': page.toString(),
     };
   }
