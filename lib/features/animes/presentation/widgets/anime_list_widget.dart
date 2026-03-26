@@ -60,7 +60,7 @@ class AnimeListWidget extends StatelessWidget {
         height: 375,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
-          padding: EdgeInsets.only(left: 10),
+          padding: EdgeInsets.symmetric(horizontal: 10),
           itemCount: loadedState.animes.length,
           separatorBuilder: (context, index) => SizedBox(width: 10),
           itemBuilder: (context, index) {
