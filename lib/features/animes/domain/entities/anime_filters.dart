@@ -58,18 +58,21 @@ class AnimeSeasonFilters {
   final Season season;
   final bool continuing;
   final AnimeType? type;
+  final int? page;
 
   AnimeSeasonFilters({
     required this.year,
     required this.season,
     required this.continuing,
     this.type,
+    this.page = 1,
   });
 
   Map<String, dynamic> toQueryParams() {
     return {
       'continuing': continuing.toString(),
       if (type != null) 'type': type!.value,
+      if (page != null) 'page': page.toString(),
     };
   }
 }
@@ -84,6 +87,7 @@ class AnimeFilters {
   final AnimeSort? sort;
   final String? startDate;
   final String? endDate;
+  final int? page;
 
   AnimeFilters({
     this.q,
@@ -95,6 +99,7 @@ class AnimeFilters {
     this.sort,
     this.startDate,
     this.endDate,
+    this.page = 1,
   });
 
   Map<String, dynamic> toQueryParams() {
@@ -108,6 +113,7 @@ class AnimeFilters {
       if (sort != null) 'sort': sort!.value,
       if (startDate != null) 'start_date': startDate,
       if (endDate != null) 'end_date': endDate,
+      if (page != null) 'page': page.toString(),
     };
   }
 }

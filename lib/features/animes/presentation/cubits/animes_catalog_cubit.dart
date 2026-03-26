@@ -11,8 +11,8 @@ class AnimesCatalogCubit extends Cubit<AnimesState> {
   Future<void> fetchAnimes(AnimeFilters filters) async {
     emit(AnimesLoadingState());
     try {
-      final animes = await getAnimesUseCase(filters);
-      emit(AnimesLoadedState(animes));
+      final animesResponse = await getAnimesUseCase(filters);
+      emit(AnimesLoadedState(animesResponse));
     } catch (e) {
       emit(AnimesErrorState(e.toString()));
     }

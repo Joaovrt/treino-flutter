@@ -20,8 +20,8 @@ class SeasonsAnimesCubit extends Cubit<AnimesState> {
         season: currentSeason,
         continuing: false,
       );
-      final animes = await getAnimesSeasonsUseCase(filters);
-      emit(AnimesLoadedState(animes));
+      final animesResponse = await getAnimesSeasonsUseCase(filters);
+      emit(AnimesLoadedState(animesResponse));
     } catch (e) {
       emit(AnimesErrorState(e.toString()));
     }

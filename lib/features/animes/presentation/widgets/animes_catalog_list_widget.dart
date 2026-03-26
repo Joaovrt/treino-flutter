@@ -20,9 +20,9 @@ class AnimesCatalogListWidget extends StatelessWidget {
           mainAxisExtent: 375.0,
         ),
         padding: const EdgeInsets.all(8.0),
-        itemCount: (state as AnimesLoadedState).animes.length,
+        itemCount: (state as AnimesLoadedState).animesResponse.data.length,
         itemBuilder: (context, index) {
-          final anime = (state as AnimesLoadedState).animes[index];
+          final anime = (state as AnimesLoadedState).animesResponse.data[index];
           return AnimeCardWidget(anime: anime);
         },
       );

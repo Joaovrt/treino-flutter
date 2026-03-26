@@ -33,8 +33,8 @@ class AnimesCatalogPage extends StatelessWidget {
       case 'upcoming':
         return AnimeFilters(
           status: AnimeStatus.upcoming,
-          orderBy: AnimeOrderBy.startDate,
-          sort: AnimeSort.asc,
+          orderBy: AnimeOrderBy.members,
+          sort: AnimeSort.desc,
         );
       default:
         return AnimeFilters();

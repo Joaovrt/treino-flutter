@@ -1,4 +1,4 @@
-import 'package:first_flutter_application/features/animes/domain/entities/anime_entity.dart';
+import 'package:first_flutter_application/features/animes/domain/entities/animes_response_entity.dart';
 
 abstract class AnimesState {}
 
@@ -7,9 +7,9 @@ class AnimesInitialState extends AnimesState {}
 class AnimesLoadingState extends AnimesState {}
 
 class AnimesLoadedState extends AnimesState {
-  final List<AnimeEntity> animes;
+  final AnimesResponseEntity animesResponse;
 
-  AnimesLoadedState(this.animes);
+  AnimesLoadedState(this.animesResponse);
 }
 
 class AnimesErrorState extends AnimesState {

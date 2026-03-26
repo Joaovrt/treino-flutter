@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:first_flutter_application/core/errors/app_errors.dart';
-import 'package:first_flutter_application/features/animes/data/models/anime_model.dart';
+import 'package:first_flutter_application/features/animes/data/models/animes_response_model.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_filters.dart';
 
 class AnimesRemoteDatasource {
@@ -8,7 +8,7 @@ class AnimesRemoteDatasource {
 
   AnimesRemoteDatasource({required this.dio});
 
-  Future<List<AnimeModel>> getAnimes(AnimeFilters? filters) async {
+  Future<AnimesResponseModel> getAnimes(AnimeFilters? filters) async {
     try {
       final queryParams = {
         'sfw': 'true',
@@ -18,8 +18,7 @@ class AnimesRemoteDatasource {
         'anime',
         queryParameters: queryParams,
       );
-      final List<dynamic> data = response.data['data'];
-      return data.map((anime) => AnimeModel.fromJson(anime)).toList();
+      return AnimesResponseModel.fromJson(response.data);
     } catch (e) {
       if (e is DioException && e.error is AppError) {
         throw e.error as AppError;
@@ -29,7 +28,7 @@ class AnimesRemoteDatasource {
     }
   }
 
-  Future<List<AnimeModel>> getAnimesSeasons(AnimeSeasonFilters filters) async {
+  Future<AnimesResponseModel> getAnimesSeasons(AnimeSeasonFilters filters) async {
     try {
       final queryParams = {
         'sfw': 'true',
@@ -39,8 +38,7 @@ class AnimesRemoteDatasource {
         '/seasons/${filters.year}/${filters.season.value}',
         queryParameters: queryParams,
       );
-      final List<dynamic> data = response.data['data'];
-      return data.map((anime) => AnimeModel.fromJson(anime)).toList();
+      return AnimesResponseModel.fromJson(response.data);
     } catch (e) {
       if (e is DioException && e.error is AppError) {
         throw e.error as AppError;
