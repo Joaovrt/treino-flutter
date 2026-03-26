@@ -53,7 +53,7 @@ class _AnimesSeasonsCatalogPageState extends State<AnimesSeasonsCatalogPage> {
               ),
             ],
           ),
-          endDrawer: const AnimesSeasonsFiltersDrawer(),
+          endDrawer: AnimesSeasonsFiltersDrawer(defaultFilters: filters),
           body: BlocBuilder<AnimesSeasonsCubit, AnimesState>(
             builder: (context, state) => AnimesCatalogListWidget(
               state: state,

@@ -2,15 +2,25 @@ import 'package:first_flutter_application/core/dependencies/dependency_injection
 import 'package:first_flutter_application/core/utils/string_utils.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_filters.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/animes_cubit.dart';
+import 'package:first_flutter_application/features/animes/presentation/cubits/animes_filters_cubit.dart';
+import 'package:first_flutter_application/features/animes/presentation/cubits/animes_filters_state.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/animes_state.dart';
 import 'package:first_flutter_application/features/animes/presentation/widgets/animes_catalog_list_widget.dart';
+import 'package:first_flutter_application/features/animes/presentation/widgets/animes_filters_drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class AnimesCatalogPage extends StatelessWidget {
+class AnimesCatalogPage extends StatefulWidget {
   final String type;
 
   const AnimesCatalogPage({super.key, required this.type});
+
+  @override
+  State<AnimesCatalogPage> createState() => _AnimesCatalogPageState();
+}
+
+class _AnimesCatalogPageState extends State<AnimesCatalogPage> {
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   AnimeFilters _getFiltersForType(String type) {
     switch (type) {
@@ -43,16 +53,40 @@ class AnimesCatalogPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final filters = _getFiltersForType(type);
+    final defaultFilters = _getFiltersForType(widget.type);
 
-    return BlocProvider(
-      create: (context) => getIt<AnimesCubit>()..fetchAnimes(filters),
-      child: Scaffold(
-        appBar: AppBar(title: Text('${StringUtils.capitalize(type)} Animes', style: const TextStyle(fontWeight: FontWeight.bold))),
-        body: BlocBuilder<AnimesCubit, AnimesState>(
-          builder: (context, state) => AnimesCatalogListWidget(
-            state: state,
-            onLoadMore: () => context.read<AnimesCubit>().loadMore(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) => getIt<AnimesCubit>()..fetchAnimes(defaultFilters),
+        ),
+        BlocProvider(
+          create: (context) => AnimesFiltersCubit(defaultFilters),
+        ),
+      ],
+      child: BlocListener<AnimesFiltersCubit, AnimesFiltersState>(
+        listenWhen: (previous, current) => previous.appliedFilters != current.appliedFilters,
+        listener: (context, state) {
+          context.read<AnimesCubit>().fetchAnimes(state.appliedFilters);
+          _scaffoldKey.currentState?.closeEndDrawer();
+        },
+        child: Scaffold(
+          key: _scaffoldKey,
+          appBar: AppBar(
+            title: Text('${StringUtils.capitalize(widget.type)} Animes', style: const TextStyle(fontWeight: FontWeight.bold)),
+            actions: [
+              IconButton(
+                icon: const Icon(Icons.filter_list),
+                onPressed: () => _scaffoldKey.currentState?.openEndDrawer(),
+              ),
+            ],
+          ),
+          endDrawer: AnimesFiltersDrawer(defaultFilters: defaultFilters),
+          body: BlocBuilder<AnimesCubit, AnimesState>(
+            builder: (context, state) => AnimesCatalogListWidget(
+              state: state,
+              onLoadMore: () => context.read<AnimesCubit>().loadMore(),
+            ),
           ),
         ),
       ),

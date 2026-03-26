@@ -1,5 +1,4 @@
 import 'package:first_flutter_application/features/animes/domain/entities/anime_filters.dart';
-import 'package:first_flutter_application/features/animes/domain/utils/season_utils.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/animes_seasons_filters_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -34,17 +33,9 @@ class AnimesSeasonsFiltersCubit extends Cubit<AnimesSeasonsFiltersState> {
     ));
   }
 
-  void reset() {
-    final season = SeasonUtils.getCurrentSeason();
-    final year = SeasonUtils.getCurrentYear();
+  void reset(AnimeSeasonFilters defaultFilters) {
     emit(state.copyWith(
-      currentFilters: AnimeSeasonFilters(
-        year: year,
-        season: season,
-        continuing: false,
-        type: null,
-        page: 1,
-      ),
+      currentFilters: defaultFilters,
     ));
   }
 
