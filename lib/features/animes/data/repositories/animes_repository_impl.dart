@@ -1,7 +1,9 @@
 import 'package:first_flutter_application/features/animes/data/datasources/animes_remote_datasource.dart';
 import 'package:first_flutter_application/features/animes/data/mappers/animes_response_mapper.dart';
+import 'package:first_flutter_application/features/animes/data/mappers/character_mapper.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_filters.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/animes_response_entity.dart';
+import 'package:first_flutter_application/features/animes/domain/entities/character_entity.dart';
 import 'package:first_flutter_application/features/animes/domain/repositories/animes_repository.dart';
 
 class AnimesRepositoryImpl implements AnimesRepository {
@@ -21,4 +23,9 @@ class AnimesRepositoryImpl implements AnimesRepository {
     return AnimesResponseMapper.toEntity(animesResponseModel);
   }
 
+  @override
+  Future<List<CharacterEntity>> getAnimesCharacters(int id) async {
+    final characterModels = await remoteDatasource.getAnimesCharacters(id);
+    return characterModels.map((model) => model.toEntity()).toList();
+  }
 }

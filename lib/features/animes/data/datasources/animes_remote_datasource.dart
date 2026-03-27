@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:first_flutter_application/core/errors/app_errors.dart';
 import 'package:first_flutter_application/features/animes/data/models/animes_response_model.dart';
+import 'package:first_flutter_application/features/animes/data/models/character_model.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_filters.dart';
 
 class AnimesRemoteDatasource {
@@ -41,6 +42,21 @@ class AnimesRemoteDatasource {
         queryParameters: queryParams,
       );
       return AnimesResponseModel.fromJson(response.data);
+    } catch (e) {
+      if (e is DioException && e.error is AppError) {
+        throw e.error as AppError;
+      } else {
+        throw UnknownError('Erro inesperado ao processar dados', originalError: e);
+      }
+    }
+  }
+
+  Future<List<CharacterModel>> getAnimesCharacters(int id) async {
+    try {
+      final response = await dio.get(
+        '/anime/$id/characters',
+      );
+      return (response.data['data'] as List).map((e) => CharacterModel.fromJson(e)).toList();
     } catch (e) {
       if (e is DioException && e.error is AppError) {
         throw e.error as AppError;

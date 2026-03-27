@@ -1,6 +1,10 @@
 import 'package:first_flutter_application/features/animes/domain/entities/anime_entity.dart';
+import 'package:first_flutter_application/features/animes/presentation/cubits/characters_cubit.dart';
+import 'package:first_flutter_application/features/animes/presentation/cubits/characters_state.dart';
 import 'package:first_flutter_application/features/animes/presentation/widgets/anime_poster_widget.dart';
+import 'package:first_flutter_application/core/dependencies/dependency_injection.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 
 class AnimesDetailsPage extends StatelessWidget {
@@ -10,152 +14,213 @@ class AnimesDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(anime.title)),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(child: AnimePosterWidget(anime: anime)),
-              SizedBox(height: 16),
-              Text(
-                anime.title,
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-              ),
-              SizedBox(height: 8),
-              if (anime.synopsis != null && anime.synopsis!.isNotEmpty)
-                Text(anime.synopsis!, style: TextStyle(fontSize: 16)),
-              SizedBox(height: 16),
-              _buildDetailRow('Type', anime.type?.toString() ?? 'Unknown'),
-              _buildDetailRow(
-                'Episodes',
-                anime.episodes?.toString() ?? 'Unknown',
-              ),
-              _buildDetailRow('Status', anime.status?.toString() ?? 'Unknown'),
-              _buildDetailRow(
-                'Aired',
-                anime.aired != null && anime.aired!.isNotEmpty
-                    ? DateFormat(
-                        'dd/MM/yyyy',
-                        'pt_BR',
-                      ).format(DateTime.parse(anime.aired!))
-                    : 'Unknown',
-              ),
-              _buildDetailRow(
-                'Ended',
-                anime.ended != null && anime.ended!.isNotEmpty
-                    ? DateFormat(
-                        'dd/MM/yyyy',
-                        'pt_BR',
-                      ).format(DateTime.parse(anime.ended!))
-                    : 'Unknown',
-              ),
-              _buildDetailRow('Score', anime.score?.toString() ?? 'Unknown'),
-              _buildDetailRow('Rank', anime.rank?.toString() ?? 'Unknown'),
-              _buildDetailRow(
-                'Members',
-                NumberFormat('#,##0', 'pt_BR').format(anime.members ?? 0),
-              ),
-              _buildDetailRow('Duration', anime.duration ?? 'Unknown'),
-              _buildDetailRow('Rating', anime.rating?.toString() ?? 'Unknown'),
-              _buildDetailRow('Source', anime.source ?? 'Unknown'),
-              _buildDetailRow('Season', anime.season?.toString() ?? 'Unknown'),
-              _buildDetailRow('Year', anime.year?.toString() ?? 'Unknown'),
-              _buildDetailRow(
-                'Broadcast',
-                anime.broadcast?.toString() ?? 'Unknown',
-              ),
-              SizedBox(height: 16),
-              if (anime.genres.isNotEmpty) ...[
+    return BlocProvider.value(
+      value: getIt<CharactersCubit>()..getCharacters(anime.malId),
+      child: Scaffold(
+        appBar: AppBar(title: Text(anime.title)),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(child: AnimePosterWidget(anime: anime)),
+                SizedBox(height: 16),
                 Text(
-                  'Genres',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  anime.title,
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                 ),
                 SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: anime.genres
-                      .map((genre) => Chip(label: Text(genre)))
-                      .toList(),
+                if (anime.synopsis != null && anime.synopsis!.isNotEmpty)
+                  Text(anime.synopsis!, style: TextStyle(fontSize: 16)),
+                SizedBox(height: 16),
+                _buildDetailRow('Type', anime.type?.toString() ?? 'Unknown'),
+                _buildDetailRow(
+                  'Episodes',
+                  anime.episodes?.toString() ?? 'Unknown',
+                ),
+                _buildDetailRow('Status', anime.status?.toString() ?? 'Unknown'),
+                _buildDetailRow(
+                  'Aired',
+                  anime.aired != null && anime.aired!.isNotEmpty
+                      ? DateFormat(
+                          'dd/MM/yyyy',
+                          'pt_BR',
+                        ).format(DateTime.parse(anime.aired!))
+                      : 'Unknown',
+                ),
+                _buildDetailRow(
+                  'Ended',
+                  anime.ended != null && anime.ended!.isNotEmpty
+                      ? DateFormat(
+                          'dd/MM/yyyy',
+                          'pt_BR',
+                        ).format(DateTime.parse(anime.ended!))
+                      : 'Unknown',
+                ),
+                _buildDetailRow('Score', anime.score?.toString() ?? 'Unknown'),
+                _buildDetailRow('Rank', anime.rank?.toString() ?? 'Unknown'),
+                _buildDetailRow(
+                  'Members',
+                  NumberFormat('#,##0', 'pt_BR').format(anime.members ?? 0),
+                ),
+                _buildDetailRow('Duration', anime.duration ?? 'Unknown'),
+                _buildDetailRow('Rating', anime.rating?.toString() ?? 'Unknown'),
+                _buildDetailRow('Source', anime.source ?? 'Unknown'),
+                _buildDetailRow('Season', anime.season?.toString() ?? 'Unknown'),
+                _buildDetailRow('Year', anime.year?.toString() ?? 'Unknown'),
+                _buildDetailRow(
+                  'Broadcast',
+                  anime.broadcast?.toString() ?? 'Unknown',
                 ),
                 SizedBox(height: 16),
-              ],
-              if (anime.producers.isNotEmpty) ...[
+                if (anime.genres.isNotEmpty) ...[
+                  Text(
+                    'Genres',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                  SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: anime.genres
+                        .map((genre) => Chip(label: Text(genre)))
+                        .toList(),
+                  ),
+                  SizedBox(height: 16),
+                ],
+                if (anime.producers.isNotEmpty) ...[
+                  Text(
+                    'Producers',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                  SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: anime.producers
+                        .map((item) => Chip(label: Text(item)))
+                        .toList(),
+                  ),
+                  SizedBox(height: 16),
+                ],
+                if (anime.licensors.isNotEmpty) ...[
+                  Text(
+                    'Licensors',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                  SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: anime.licensors
+                        .map((item) => Chip(label: Text(item)))
+                        .toList(),
+                  ),
+                  SizedBox(height: 16),
+                ],
+                if (anime.studios.isNotEmpty) ...[
+                  Text(
+                    'Studios',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                  SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: anime.studios
+                        .map((item) => Chip(label: Text(item)))
+                        .toList(),
+                  ),
+                  SizedBox(height: 16),
+                ],
+                if (anime.demographics.isNotEmpty) ...[
+                  Text(
+                    'Demographics',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                  SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: anime.demographics
+                        .map((item) => Chip(label: Text(item)))
+                        .toList(),
+                  ),
+                  SizedBox(height: 16),
+                ],
+                if (anime.background != null && anime.background!.isNotEmpty) ...[
+                  Text(
+                    'Background',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                  SizedBox(height: 8),
+                  Text(anime.background!),
+                  SizedBox(height: 16),
+                ],
                 Text(
-                  'Producers',
+                  'Characters',
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
-                SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: anime.producers
-                      .map((item) => Chip(label: Text(item)))
-                      .toList(),
-                ),
                 SizedBox(height: 16),
+                BlocBuilder<CharactersCubit, CharactersState>(
+                  builder: (context, state) {
+                    if (state is CharactersLoadingState) {
+                      return Center(child: CircularProgressIndicator());
+                    } else if (state is CharactersErrorState) {
+                      return Center(child: Text(state.message));
+                    } else if (state is CharactersLoadedState) {
+                      return SizedBox(
+                        height: 150,
+                        child: ListView.builder(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: state.characters.length,
+                          itemBuilder: (context, index) {
+                            final character = state.characters[index];
+                            return  SizedBox(
+                                width: 120,
+                                child: Column(
+                                  children: [
+                                    character.image != null
+                                        ? Image.network(
+                                            character.image!,
+                                            width: 80,
+                                            height: 80,
+                                            fit: BoxFit.cover,
+                                            errorBuilder: (context, error, stackTrace) => Icon(Icons.person, size: 80),
+                                          )
+                                        : Icon(Icons.person, size: 80),
+                                    SizedBox(height: 8),
+                                    Text(
+                                      character.name,
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    SizedBox(height: 4),
+                                    Text(
+                                      character.voiceActors.isNotEmpty ? character.voiceActors.first : 'Unknown',
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(fontSize: 10),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ],
+                                ),
+                            );
+                          },
+                        ),
+                      );
+                    }
+                    return SizedBox();
+                  },
+                ),
               ],
-              if (anime.licensors.isNotEmpty) ...[
-                Text(
-                  'Licensors',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                ),
-                SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: anime.licensors
-                      .map((item) => Chip(label: Text(item)))
-                      .toList(),
-                ),
-                SizedBox(height: 16),
-              ],
-              if (anime.studios.isNotEmpty) ...[
-                Text(
-                  'Studios',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                ),
-                SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: anime.studios
-                      .map((item) => Chip(label: Text(item)))
-                      .toList(),
-                ),
-                SizedBox(height: 16),
-              ],
-              if (anime.demographics.isNotEmpty) ...[
-                Text(
-                  'Demographics',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                ),
-                SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: anime.demographics
-                      .map((item) => Chip(label: Text(item)))
-                      .toList(),
-                ),
-                SizedBox(height: 16),
-              ],
-              if (anime.background != null && anime.background!.isNotEmpty) ...[
-                Text(
-                  'Background',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                ),
-                SizedBox(height: 8),
-                Text(anime.background!),
-                SizedBox(height: 16),
-              ],
-            ],
+            ),
+            ),
           ),
         ),
-      ),
     );
   }
 
