@@ -1,6 +1,8 @@
 import 'package:first_flutter_application/features/animes/domain/entities/anime_entity.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/characters_cubit.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/characters_state.dart';
+import 'package:first_flutter_application/features/animes/presentation/cubits/episodes_cubit.dart';
+import 'package:first_flutter_application/features/animes/presentation/cubits/episodes_state.dart';
 import 'package:first_flutter_application/features/animes/presentation/widgets/anime_poster_widget.dart';
 import 'package:first_flutter_application/core/dependencies/dependency_injection.dart';
 import 'package:flutter/material.dart';
@@ -14,8 +16,15 @@ class AnimesDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: getIt<CharactersCubit>()..getCharacters(anime.malId),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider.value(
+          value: getIt<CharactersCubit>()..getCharacters(anime.malId),
+        ),
+        BlocProvider.value(
+          value: getIt<EpisodesCubit>()..getEpisodes(anime.malId),
+        ),
+      ],
       child: Scaffold(
         appBar: AppBar(title: Text(anime.title)),
         body: SafeArea(
@@ -208,6 +217,75 @@ class AnimesDetailsPage extends StatelessWidget {
                                     ),
                                   ],
                                 ),
+                            );
+                          },
+                        ),
+                      );
+                    }
+                    return SizedBox();
+                  },
+                ),
+                SizedBox(height: 16),
+                Text(
+                  'Episodes',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+                SizedBox(height: 16),
+                BlocBuilder<EpisodesCubit, EpisodesState>(
+                  builder: (context, state) {
+                    if (state is EpisodesLoadingState) {
+                      return Center(child: CircularProgressIndicator());
+                    } else if (state is EpisodesErrorState) {
+                      return Center(child: Text(state.message));
+                    } else if (state is EpisodesLoadedState) {
+                      return SizedBox(
+                        height: 175,
+                        child: ListView.builder(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: state.episodes.length,
+                          itemBuilder: (context, index) {
+                            final episode = state.episodes[index];
+                            return SizedBox(
+                              width: 160,
+                              child: Column(
+                                children: [
+                                  Icon(Icons.tv, size: 80),
+                                  SizedBox(height: 8),
+                                  Text(
+                                    'Ep ${episode.malId}',
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                                  ),
+                                  SizedBox(height: 4),
+                                  Text(
+                                    episode.title,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(fontSize: 10),
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  SizedBox(height: 4),
+                                  Text(
+                                    episode.aired != null && episode.aired!.isNotEmpty ? DateFormat('dd/MM/yyyy', 'pt_BR').format(DateTime.parse(episode.aired!)) : 'Unknown',
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(fontSize: 10),
+                                  ),
+                                  SizedBox(height: 2),
+                                  Text(
+                                    'Score: ${episode.score != null ? episode.score!.toDouble().toStringAsFixed(2) : 'N/A'}',
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(fontSize: 10),
+                                  ),
+                                  if (episode.filler || episode.recap) ...[
+                                    SizedBox(height: 2),
+                                    Text(
+                                      episode.filler ? 'Filler' : 'Recap',
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(fontSize: 10, color: Colors.grey),
+                                    ),
+                                  ],
+                                ],
+                              ),
                             );
                           },
                         ),
