@@ -12,6 +12,19 @@ class AnimeEntity {
 	final int? rank;
 	final int? members;
 	final List<String> genres;
+  final String? source;
+  final String? ended;
+  final String? duration;
+  final AnimeRating? rating;
+  final String? synopsis;
+  final String? background;
+  final AnimeSeason? season;
+	final int? year;
+  final String? broadcast;
+  final List<String> producers;
+  final List<String> licensors;
+  final List<String> studios;
+  final List<String> demographics;
 
 	AnimeEntity({
 		required this.malId,
@@ -25,5 +38,18 @@ class AnimeEntity {
 		this.rank,
 		this.members,
 		required this.genres,
+    this.source,
+    this.ended,
+    this.duration,
+    this.rating,
+    this.synopsis,
+    this.background,
+    this.season,
+    this.year,
+    this.broadcast,
+    required this.producers,
+    required this.licensors,
+    required this.studios,
+    required this.demographics,
 	});
 }

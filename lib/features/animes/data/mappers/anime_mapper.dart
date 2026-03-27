@@ -19,6 +19,19 @@ class AnimeMapper {
       rank: model.rank,
       members: model.members,
       genres: model.genres.map((e) => e.name).toList(),
+      source: model.source,
+      ended: model.aired?.to ?? '',
+      duration: model.duration,
+      rating: model.rating,
+      synopsis: model.synopsis,
+      background: model.background,
+      year: model.year,
+      season: model.season,
+      broadcast: model.broadcast?.string,
+      producers: model.producers.map((e) => e.name).toList(),
+      licensors: model.licensors.map((e) => e.name).toList(),
+      studios: model.studios.map((e) => e.name).toList(),
+      demographics: model.demographics.map((e) => e.name).toList(),
     );
   }
 }
