@@ -2,10 +2,12 @@ import 'package:first_flutter_application/features/animes/data/datasources/anime
 import 'package:first_flutter_application/features/animes/data/mappers/animes_response_mapper.dart';
 import 'package:first_flutter_application/features/animes/data/mappers/character_mapper.dart';
 import 'package:first_flutter_application/features/animes/data/mappers/episode_mapper.dart';
+import 'package:first_flutter_application/features/animes/data/mappers/picture_mapper.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_filters.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/animes_response_entity.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/character_entity.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/episode_entity.dart';
+import 'package:first_flutter_application/features/animes/domain/entities/picture_entity.dart';
 import 'package:first_flutter_application/features/animes/domain/repositories/animes_repository.dart';
 
 class AnimesRepositoryImpl implements AnimesRepository {
@@ -35,5 +37,11 @@ class AnimesRepositoryImpl implements AnimesRepository {
   Future<List<EpisodeEntity>> getAnimesEpisodes(int id) async {
     final episodesModels = await remoteDatasource.getAnimesEpisodes(id);
     return episodesModels.map((model) => EpisodeMapper.toEntity(model)).toList();
+  }
+
+  @override
+  Future<List<PictureEntity>> getAnimesPictures(int id) async {
+    final picturesModels = await remoteDatasource.getAnimesPictures(id);
+    return picturesModels.map((model) => PictureMapper.toEntity(model)).toList();
   }
 }

@@ -3,6 +3,7 @@ import 'package:first_flutter_application/core/errors/app_errors.dart';
 import 'package:first_flutter_application/features/animes/data/models/animes_response_model.dart';
 import 'package:first_flutter_application/features/animes/data/models/character_model.dart';
 import 'package:first_flutter_application/features/animes/data/models/episode_model.dart';
+import 'package:first_flutter_application/features/animes/data/models/picture_model.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_filters.dart';
 
 class AnimesRemoteDatasource {
@@ -77,7 +78,21 @@ class AnimesRemoteDatasource {
       if (e is DioException && e.error is AppError) {
         throw e.error as AppError;
       } else {
-        print('erro ao processar dados: $e');
+        throw UnknownError('Erro inesperado ao processar dados', originalError: e);
+      }
+    }
+  }
+
+  Future<List<PictureModel>> getAnimesPictures(int id) async {
+    try {
+      final response = await dio.get(
+        '/anime/$id/pictures',
+      );
+      return (response.data['data'] as List).map((e) => PictureModel.fromJson(e)).toList();
+    } catch (e) {
+      if (e is DioException && e.error is AppError) {
+        throw e.error as AppError;
+      } else {
         throw UnknownError('Erro inesperado ao processar dados', originalError: e);
       }
     }

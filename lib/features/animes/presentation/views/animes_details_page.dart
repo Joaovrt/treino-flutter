@@ -1,3 +1,5 @@
+import 'package:first_flutter_application/features/animes/presentation/cubits/pictures_cubit.dart';
+import 'package:first_flutter_application/features/animes/presentation/cubits/pictures_state.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_entity.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/characters_cubit.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/characters_state.dart';
@@ -23,6 +25,9 @@ class AnimesDetailsPage extends StatelessWidget {
         ),
         BlocProvider.value(
           value: getIt<EpisodesCubit>()..getEpisodes(anime.malId),
+        ),
+        BlocProvider.value(
+          value: getIt<PicturesCubit>()..getPictures(anime.malId),
         ),
       ],
       child: Scaffold(
@@ -285,6 +290,48 @@ class AnimesDetailsPage extends StatelessWidget {
                                     ),
                                   ],
                                 ],
+                              ),
+                            );
+                          },
+                        ),
+                      );
+                    }
+                    return SizedBox();
+                  },
+                ),
+                SizedBox(height: 16),
+                Text(
+                  'Pictures',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+                SizedBox(height: 16),
+                BlocBuilder<PicturesCubit, PicturesState>(
+                  builder: (context, state) {
+                    if (state is PicturesLoadingState) {
+                      return Center(child: CircularProgressIndicator());
+                    } else if (state is PicturesErrorState) {
+                      return Center(child: Text(state.message));
+                    } else if (state is PicturesLoadedState) {
+                      return SizedBox(
+                        height: 220,
+                        child: ListView.builder(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: state.pictures.length,
+                          itemBuilder: (context, index) {
+                            final picture = state.pictures[index];
+                            return Padding(
+                              padding: const EdgeInsets.only(right: 8.0),
+                              child: Image.network(
+                                picture.imageUrl,
+                                width: 165,
+                                height: 220,
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) => Container(
+                                  width: 165,
+                                  height: 220,
+                                  color: Colors.grey,
+                                  child: Icon(Icons.image_not_supported),
+                                ),
                               ),
                             );
                           },
