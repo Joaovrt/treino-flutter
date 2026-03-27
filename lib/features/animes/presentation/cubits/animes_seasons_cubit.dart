@@ -42,4 +42,10 @@ class AnimesSeasonsCubit extends Cubit<AnimesState> {
       emit(AnimesErrorState(e.toString()));
     }
   }
+
+  Future<void> refresh() async {
+    if (_currentFilters != null) {
+      await fetchAnimes(_currentFilters!);
+    }
+  }
 }

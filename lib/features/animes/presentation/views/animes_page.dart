@@ -58,6 +58,7 @@ class AnimesPage extends StatelessWidget {
                     return AnimeListWidget(
                       state: state,
                       title: 'Trending Anime',
+                      onRefresh: () => trendingCubit.refresh(),
                     );
                   },
                 ),
@@ -68,13 +69,13 @@ class AnimesPage extends StatelessWidget {
                     final year = SeasonUtils.getCurrentYear();
                     final seasonName = StringUtils.capitalize(season.name);
                     final title = '$seasonName $year Anime';
-                    return AnimeListWidget(state: state, title: title);
+                    return AnimeListWidget(state: state, title: title, onRefresh: () => seasonsCubit.refresh());
                   },
                 ),
                 BlocBuilder<AnimesCubit, AnimesState>(
                   bloc: topCubit,
                   builder: (context, state) {
-                    return AnimeListWidget(state: state, title: 'Top Anime');
+                    return AnimeListWidget(state: state, title: 'Top Anime', onRefresh: () => topCubit.refresh());
                   },
                 ),
                 BlocBuilder<AnimesCubit, AnimesState>(
@@ -83,6 +84,7 @@ class AnimesPage extends StatelessWidget {
                     return AnimeListWidget(
                       state: state,
                       title: 'Popular Anime',
+                      onRefresh: () => popularCubit.refresh(),
                     );
                   },
                 ),
@@ -92,6 +94,7 @@ class AnimesPage extends StatelessWidget {
                     return AnimeListWidget(
                       state: state,
                       title: 'Upcoming Anime',
+                      onRefresh: () => upcomingCubit.refresh(),
                     );
                   },
                 ),

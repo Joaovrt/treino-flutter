@@ -5,8 +5,9 @@ import 'package:flutter/material.dart';
 class AnimesCatalogListWidget extends StatefulWidget {
   final AnimesState state;
   final VoidCallback onLoadMore;
+  final Future<void> Function() onRefresh;
 
-  const AnimesCatalogListWidget({super.key, required this.state, required this.onLoadMore});
+  const AnimesCatalogListWidget({super.key, required this.state, required this.onLoadMore, required this.onRefresh});
 
   @override
   State<AnimesCatalogListWidget> createState() => _AnimesCatalogListWidgetState();
@@ -43,37 +44,40 @@ class _AnimesCatalogListWidgetState extends State<AnimesCatalogListWidget> {
           : (widget.state as AnimesLoadingMoreState).animes;
       final isLoadingMore = widget.state is AnimesLoadingMoreState;
 
-      return CustomScrollView(
-        controller: _scrollController,
-        slivers: [
-          SliverPadding(
-            padding: const EdgeInsets.all(8.0),
-            sliver: SliverGrid(
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                crossAxisSpacing: 8.0,
-                mainAxisSpacing: 8.0,
-                mainAxisExtent: 375.0,
-              ),
-              delegate: SliverChildBuilderDelegate(
-                (context, index) {
-                  final anime = animes[index];
-                  return AnimeCardWidget(anime: anime);
-                },
-                childCount: animes.length,
-              ),
-            ),
-          ),
-          if (isLoadingMore)
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.only(
-                  bottom: MediaQuery.of(context).padding.bottom + 16.0,
+      return RefreshIndicator(
+        onRefresh: widget.onRefresh,
+        child: CustomScrollView(
+          controller: _scrollController,
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.all(8.0),
+              sliver: SliverGrid(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 8.0,
+                  mainAxisSpacing: 8.0,
+                  mainAxisExtent: 375.0,
                 ),
-                child: const Center(child: CircularProgressIndicator()),
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) {
+                    final anime = animes[index];
+                    return AnimeCardWidget(anime: anime);
+                  },
+                  childCount: animes.length,
+                ),
               ),
             ),
-        ],
+            if (isLoadingMore)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.only(
+                    bottom: MediaQuery.of(context).padding.bottom + 16.0,
+                  ),
+                  child: const Center(child: CircularProgressIndicator()),
+                ),
+              ),
+          ],
+        ),
       );
     } else if (widget.state is AnimesErrorState) {
       return Center(child: Text((widget.state as AnimesErrorState).message));

@@ -18,16 +18,20 @@ class AnimesDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final charactersCubit = getIt<CharactersCubit>();
+    final episodesCubit = getIt<EpisodesCubit>();
+    final picturesCubit = getIt<PicturesCubit>();
+
     return MultiBlocProvider(
       providers: [
         BlocProvider.value(
-          value: getIt<CharactersCubit>()..getCharacters(anime.malId),
+          value: charactersCubit..getCharacters(anime.malId),
         ),
         BlocProvider.value(
-          value: getIt<EpisodesCubit>()..getEpisodes(anime.malId),
+          value: episodesCubit..getEpisodes(anime.malId),
         ),
         BlocProvider.value(
-          value: getIt<PicturesCubit>()..getPictures(anime.malId),
+          value: picturesCubit..getPictures(anime.malId),
         ),
       ],
       child: Scaffold(
@@ -172,9 +176,24 @@ class AnimesDetailsPage extends StatelessWidget {
                   Text(anime.background!),
                   SizedBox(height: 16),
                 ],
-                Text(
-                  'Characters',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                BlocBuilder<CharactersCubit, CharactersState>(
+                  builder: (context, state) {
+                    return Row(
+                      children: [
+                        Text(
+                          'Characters',
+                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                        ),
+                        if (state is! CharactersLoadingState)
+                          IconButton(
+                            icon: Icon(Icons.refresh, size: 18),
+                            onPressed: () {
+                              charactersCubit.getCharacters(anime.malId);
+                            },
+                          ),
+                      ],
+                    );
+                  },
                 ),
                 SizedBox(height: 16),
                 BlocBuilder<CharactersCubit, CharactersState>(
@@ -231,9 +250,24 @@ class AnimesDetailsPage extends StatelessWidget {
                   },
                 ),
                 SizedBox(height: 16),
-                Text(
-                  'Episodes',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                BlocBuilder<EpisodesCubit, EpisodesState>(
+                  builder: (context, state) {
+                    return Row(
+                      children: [
+                        Text(
+                          'Episodes',
+                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                        ),
+                        if (state is! EpisodesLoadingState)
+                          IconButton(
+                            icon: Icon(Icons.refresh, size: 18),
+                            onPressed: () {
+                              episodesCubit.getEpisodes(anime.malId);
+                            },
+                          ),
+                      ],
+                    );
+                  },
                 ),
                 SizedBox(height: 16),
                 BlocBuilder<EpisodesCubit, EpisodesState>(
@@ -300,9 +334,24 @@ class AnimesDetailsPage extends StatelessWidget {
                   },
                 ),
                 SizedBox(height: 16),
-                Text(
-                  'Pictures',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                BlocBuilder<PicturesCubit, PicturesState>(
+                  builder: (context, state) {
+                    return Row(
+                      children: [
+                        Text(
+                          'Pictures',
+                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                        ),
+                        if (state is! PicturesLoadingState)
+                          IconButton(
+                            icon: Icon(Icons.refresh, size: 18),
+                            onPressed: () {
+                              picturesCubit.getPictures(anime.malId);
+                            },
+                          ),
+                      ],
+                    );
+                  },
                 ),
                 SizedBox(height: 16),
                 BlocBuilder<PicturesCubit, PicturesState>(

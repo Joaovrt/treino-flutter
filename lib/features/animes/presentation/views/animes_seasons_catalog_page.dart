@@ -58,6 +58,7 @@ class _AnimesSeasonsCatalogPageState extends State<AnimesSeasonsCatalogPage> {
             builder: (context, state) => AnimesCatalogListWidget(
               state: state,
               onLoadMore: () => context.read<AnimesSeasonsCubit>().loadMore(),
+              onRefresh: () => context.read<AnimesSeasonsCubit>().refresh(),
             ),
           ),
         ),

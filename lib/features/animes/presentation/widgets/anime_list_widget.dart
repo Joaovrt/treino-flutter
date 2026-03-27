@@ -6,45 +6,73 @@ import 'package:go_router/go_router.dart';
 class AnimeListWidget extends StatelessWidget {
   final AnimesState state;
   final String title;
+  final Future<void> Function() onRefresh;
 
-  const AnimeListWidget({super.key, required this.state, required this.title});
+  const AnimeListWidget({super.key, required this.state, required this.title, required this.onRefresh});
 
   @override
   Widget build(BuildContext context) {
     final header = Padding(
       padding: EdgeInsets.only(left: 10, right: 5, top: 8, bottom: 8),
-      child: InkWell(
-        onTap: () {
-          if (title == 'Trending Anime') {
-            context.push('/catalog/trending');
-          } else if (title == 'Top Anime') {
-            context.push('/catalog/top');
-          } else if (title == 'Popular Anime') {
-            context.push('/catalog/popular');
-          } else if (title == 'Upcoming Anime') {
-            context.push('/catalog/upcoming');
-          } else if (title.contains('Anime')) {
-            context.push('/seasons-catalog');
-          }
-        },
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              title,
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          InkWell(
+            onTap: () {
+              if (title == 'Trending Anime') {
+                context.push('/catalog/trending');
+              } else if (title == 'Top Anime') {
+                context.push('/catalog/top');
+              } else if (title == 'Popular Anime') {
+                context.push('/catalog/popular');
+              } else if (title == 'Upcoming Anime') {
+                context.push('/catalog/upcoming');
+              } else if (title.contains('Anime')) {
+                context.push('/seasons-catalog');
+              }
+            },
+            child: Row(
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                if (state is! AnimesLoadingState) ...[
+                  IconButton(
+                    onPressed: onRefresh,
+                    icon: Icon(Icons.refresh, size: 18),
+                    padding: EdgeInsets.zero,
+                    constraints: BoxConstraints(),
+                  ),
+                ],
+              ],
             ),
-            Row(
+          ),
+          InkWell(
+            onTap: () {
+              if (title == 'Trending Anime') {
+                context.push('/catalog/trending');
+              } else if (title == 'Top Anime') {
+                context.push('/catalog/top');
+              } else if (title == 'Popular Anime') {
+                context.push('/catalog/popular');
+              } else if (title == 'Upcoming Anime') {
+                context.push('/catalog/upcoming');
+              } else if (title.contains('Anime')) {
+                context.push('/seasons-catalog');
+              }
+            },
+            child: Row(
               children: [
                 Text('View All'),
                 Icon(Icons.chevron_right),
               ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
 
