@@ -1,3 +1,4 @@
+import 'package:first_flutter_application/core/typography/app_typography.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/animes_state.dart';
 import 'package:first_flutter_application/features/animes/presentation/widgets/anime_card_widget.dart';
 import 'package:flutter/material.dart';
@@ -35,10 +36,7 @@ class AnimeListWidget extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: AppTypography.heading2,
                 ),
                 if (state is! AnimesLoadingState) ...[
                   IconButton(

@@ -1,4 +1,5 @@
 import 'package:first_flutter_application/core/colors/app_colors.dart';
+import 'package:first_flutter_application/core/typography/app_typography.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -35,9 +36,8 @@ class AnimePosterWidget extends StatelessWidget {
             ),
             child: Text(
               anime.type?.toString().toUpperCase() ?? '',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 12,
+              style: AppTypography.caption.copyWith(
+                color: AppColors.background,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -59,7 +59,7 @@ class AnimePosterWidget extends StatelessWidget {
               children: [
                 Icon(
                   Icons.star,
-                  color: AppColors.starColor,
+                  color: AppColors.accent,
                   size: 16,
                 ),
                 SizedBox(width: 4),
@@ -67,9 +67,8 @@ class AnimePosterWidget extends StatelessWidget {
                   anime.score != null
                       ? anime.score!.toStringAsFixed(2)
                       : 'N/A',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 12,
+                  style: AppTypography.caption.copyWith(
+                    color: AppColors.background,
                   ),
                 ),
               ],
@@ -92,9 +91,8 @@ class AnimePosterWidget extends StatelessWidget {
               anime.rank != null
                   ? '# ${NumberFormat('#,##0', 'pt_BR').format(anime.rank!)}'
                   : '# ?',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 12,
+              style: AppTypography.caption.copyWith(
+                color: AppColors.background,
                 fontWeight: FontWeight.bold,
               ),
             ),

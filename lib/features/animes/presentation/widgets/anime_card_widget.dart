@@ -1,4 +1,5 @@
 import 'package:first_flutter_application/core/colors/app_colors.dart';
+import 'package:first_flutter_application/core/typography/app_typography.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_entity.dart';
 import 'package:first_flutter_application/features/animes/presentation/widgets/anime_poster_widget.dart';
 import 'package:flutter/material.dart';
@@ -26,10 +27,7 @@ class AnimeCardWidget extends StatelessWidget {
               textAlign: TextAlign.left,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-              ),
+              style: AppTypography.subtitle,
             ),
             SizedBox(height: 4),
             Row(
@@ -64,16 +62,14 @@ class AnimeCardWidget extends StatelessWidget {
                           DateTime.parse(anime.aired!),
                         )
                       : '?',
-                  style: TextStyle(
-                    fontSize: 12,
+                  style: AppTypography.caption.copyWith(
                     color: AppColors.textSecondary,
                   ),
                 ),
                 Spacer(),
                 Text(
                   anime.status?.toString() ?? '',
-                  style: TextStyle(
-                    fontSize: 12,
+                  style: AppTypography.caption.copyWith(
                     color: AppColors.textSecondary,
                   ),
                 ),
@@ -101,9 +97,8 @@ class AnimeCardWidget extends StatelessWidget {
                         child: Text(
                           genre,
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 10,
+                          style: AppTypography.small.copyWith(
+                            color: AppColors.background,
                           ),
                         ),
                       ),

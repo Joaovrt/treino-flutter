@@ -1,3 +1,4 @@
+import 'package:first_flutter_application/core/typography/app_typography.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_filters.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/animes_seasons_filters_cubit.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/animes_seasons_filters_state.dart';
@@ -17,9 +18,9 @@ class AnimesSeasonsFiltersDrawer extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Filters',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              style: AppTypography.heading1,
             ),
             const SizedBox(height: 16),
             BlocBuilder<AnimesSeasonsFiltersCubit, AnimesSeasonsFiltersState>(
@@ -29,7 +30,7 @@ class AnimesSeasonsFiltersDrawer extends StatelessWidget {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Year'),
+                    Text('Year', style: AppTypography.label),
                     DropdownButton<int>(
                       value: state.currentFilters.year,
                       items: () {
@@ -63,7 +64,7 @@ class AnimesSeasonsFiltersDrawer extends StatelessWidget {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Season'),
+                    Text('Season', style: AppTypography.label),
                     DropdownButton<Season>(
                       value: state.currentFilters.season,
                       items: Season.values
@@ -90,7 +91,7 @@ class AnimesSeasonsFiltersDrawer extends StatelessWidget {
               builder: (context, state) {
                 return Row(
                   children: [
-                    const Text('Continuing'),
+                    Text('Continuing', style: AppTypography.label),
                     Transform.scale(
                       scale: 0.7,
                       child: Switch(
@@ -112,7 +113,7 @@ class AnimesSeasonsFiltersDrawer extends StatelessWidget {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Type'),
+                    Text('Type', style: AppTypography.label),
                     DropdownButton<AnimeType?>(
                       value: state.currentFilters.type,
                       items: [

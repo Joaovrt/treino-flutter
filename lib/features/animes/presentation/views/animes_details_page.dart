@@ -1,4 +1,5 @@
 import 'package:first_flutter_application/core/colors/app_colors.dart';
+import 'package:first_flutter_application/core/typography/app_typography.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/pictures_cubit.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/pictures_state.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_entity.dart';
@@ -47,11 +48,11 @@ class AnimesDetailsPage extends StatelessWidget {
                 SizedBox(height: 16),
                 Text(
                   anime.title,
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                  style: AppTypography.heading1,
                 ),
                 SizedBox(height: 8),
                 if (anime.synopsis != null && anime.synopsis!.isNotEmpty)
-                  Text(anime.synopsis!, style: TextStyle(fontSize: 16)),
+                  Text(anime.synopsis!, style: AppTypography.body),
                 SizedBox(height: 16),
                 _buildDetailRow('Type', anime.type?.toString() ?? 'Unknown'),
                 _buildDetailRow(
@@ -96,7 +97,7 @@ class AnimesDetailsPage extends StatelessWidget {
                 if (anime.genres.isNotEmpty) ...[
                   Text(
                     'Genres',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    style: AppTypography.heading2,
                   ),
                   SizedBox(height: 8),
                   Wrap(
@@ -111,7 +112,7 @@ class AnimesDetailsPage extends StatelessWidget {
                 if (anime.producers.isNotEmpty) ...[
                   Text(
                     'Producers',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    style: AppTypography.heading2,
                   ),
                   SizedBox(height: 8),
                   Wrap(
@@ -126,7 +127,7 @@ class AnimesDetailsPage extends StatelessWidget {
                 if (anime.licensors.isNotEmpty) ...[
                   Text(
                     'Licensors',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    style: AppTypography.heading2,
                   ),
                   SizedBox(height: 8),
                   Wrap(
@@ -141,7 +142,7 @@ class AnimesDetailsPage extends StatelessWidget {
                 if (anime.studios.isNotEmpty) ...[
                   Text(
                     'Studios',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    style: AppTypography.heading2,
                   ),
                   SizedBox(height: 8),
                   Wrap(
@@ -156,7 +157,7 @@ class AnimesDetailsPage extends StatelessWidget {
                 if (anime.demographics.isNotEmpty) ...[
                   Text(
                     'Demographics',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    style: AppTypography.heading2,
                   ),
                   SizedBox(height: 8),
                   Wrap(
@@ -171,10 +172,10 @@ class AnimesDetailsPage extends StatelessWidget {
                 if (anime.background != null && anime.background!.isNotEmpty) ...[
                   Text(
                     'Background',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    style: AppTypography.heading2,
                   ),
                   SizedBox(height: 8),
-                  Text(anime.background!),
+                  Text(anime.background!, style: AppTypography.body),
                   SizedBox(height: 16),
                 ],
                 BlocBuilder<CharactersCubit, CharactersState>(
@@ -183,7 +184,7 @@ class AnimesDetailsPage extends StatelessWidget {
                       children: [
                         Text(
                           'Characters',
-                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                          style: AppTypography.heading2,
                         ),
                         if (state is! CharactersLoadingState)
                           IconButton(
@@ -228,7 +229,7 @@ class AnimesDetailsPage extends StatelessWidget {
                                     Text(
                                       character.name,
                                       textAlign: TextAlign.center,
-                                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                                      style: AppTypography.caption.copyWith(fontWeight: FontWeight.bold),
                                       maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
                                     ),
@@ -236,7 +237,7 @@ class AnimesDetailsPage extends StatelessWidget {
                                     Text(
                                       character.voiceActors.isNotEmpty ? character.voiceActors.first : 'Unknown',
                                       textAlign: TextAlign.center,
-                                      style: TextStyle(fontSize: 10),
+                                      style: AppTypography.small,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                     ),
@@ -257,7 +258,7 @@ class AnimesDetailsPage extends StatelessWidget {
                       children: [
                         Text(
                           'Episodes',
-                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                          style: AppTypography.heading2,
                         ),
                         if (state is! EpisodesLoadingState)
                           IconButton(
@@ -294,13 +295,13 @@ class AnimesDetailsPage extends StatelessWidget {
                                   Text(
                                     'Ep ${episode.malId}',
                                     textAlign: TextAlign.center,
-                                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                                    style: AppTypography.caption.copyWith(fontWeight: FontWeight.bold),
                                   ),
                                   SizedBox(height: 4),
                                   Text(
                                     episode.title,
                                     textAlign: TextAlign.center,
-                                    style: TextStyle(fontSize: 10),
+                                    style: AppTypography.small,
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                   ),
@@ -308,20 +309,20 @@ class AnimesDetailsPage extends StatelessWidget {
                                   Text(
                                     episode.aired != null && episode.aired!.isNotEmpty ? DateFormat('dd/MM/yyyy', 'pt_BR').format(DateTime.parse(episode.aired!)) : 'Unknown',
                                     textAlign: TextAlign.center,
-                                    style: TextStyle(fontSize: 10),
+                                    style: AppTypography.small,
                                   ),
                                   SizedBox(height: 2),
                                   Text(
                                     'Score: ${episode.score != null ? episode.score!.toDouble().toStringAsFixed(2) : 'N/A'}',
                                     textAlign: TextAlign.center,
-                                    style: TextStyle(fontSize: 10),
+                                    style: AppTypography.small,
                                   ),
                                   if (episode.filler || episode.recap) ...[
                                     SizedBox(height: 2),
                                     Text(
                                       episode.filler ? 'Filler' : 'Recap',
                                       textAlign: TextAlign.center,
-                                      style: TextStyle(fontSize: 10, color: AppColors.textMuted),
+                                      style: AppTypography.small,
                                     ),
                                   ],
                                 ],
@@ -341,7 +342,7 @@ class AnimesDetailsPage extends StatelessWidget {
                       children: [
                         Text(
                           'Pictures',
-                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                          style: AppTypography.heading2,
                         ),
                         if (state is! PicturesLoadingState)
                           IconButton(
@@ -404,7 +405,7 @@ class AnimesDetailsPage extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 4.0),
       child: Row(
         children: [
-          Text('$label: ', style: TextStyle(fontWeight: FontWeight.bold)),
+          Text('$label: ', style: AppTypography.label),
           Expanded(child: Text(value)),
         ],
       ),

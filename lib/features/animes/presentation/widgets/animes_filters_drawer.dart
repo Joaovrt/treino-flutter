@@ -1,3 +1,4 @@
+import 'package:first_flutter_application/core/typography/app_typography.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_filters.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/animes_filters_cubit.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/animes_filters_state.dart';
@@ -36,9 +37,9 @@ class _AnimesFiltersDrawerState extends State<AnimesFiltersDrawer> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Filters', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+            Text('Filters', style: AppTypography.heading1),
             const SizedBox(height: 16),
-            const Text('Search Query'),
+            Text('Search Query', style: AppTypography.label),
             BlocBuilder<AnimesFiltersCubit, AnimesFiltersState>(
               buildWhen: (previous, current) => previous.currentFilters.q != current.currentFilters.q,
               builder: (context, state) {
@@ -63,7 +64,7 @@ class _AnimesFiltersDrawerState extends State<AnimesFiltersDrawer> {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Type'),
+                    Text('Type', style: AppTypography.label),
                     DropdownButton<AnimeType?>(
                       value: state.currentFilters.type,
                       items: [
@@ -83,7 +84,7 @@ class _AnimesFiltersDrawerState extends State<AnimesFiltersDrawer> {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Status'),
+                    Text('Status', style: AppTypography.label),
                     DropdownButton<AnimeStatus?>(
                       value: state.currentFilters.status,
                       items: [
@@ -103,7 +104,7 @@ class _AnimesFiltersDrawerState extends State<AnimesFiltersDrawer> {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Order By'),
+                    Text('Order By', style: AppTypography.label),
                     DropdownButton<AnimeOrderBy?>(
                       value: state.currentFilters.orderBy,
                       items: [
@@ -123,7 +124,7 @@ class _AnimesFiltersDrawerState extends State<AnimesFiltersDrawer> {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Sort'),
+                    Text('Sort', style: AppTypography.label),
                     DropdownButton<AnimeSort?>(
                       value: state.currentFilters.sort,
                       items: [
