@@ -1,4 +1,5 @@
 import 'package:first_flutter_application/core/colors/app_colors.dart';
+import 'package:first_flutter_application/core/spacing/app_spacing.dart';
 import 'package:first_flutter_application/core/typography/app_typography.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/pictures_cubit.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/pictures_state.dart';
@@ -40,20 +41,20 @@ class AnimesDetailsPage extends StatelessWidget {
         appBar: AppBar(title: Text(anime.title)),
         body: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(16.0),
+            padding: EdgeInsets.all(AppSpacing.md),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Center(child: AnimePosterWidget(anime: anime)),
-                SizedBox(height: 16),
+                SizedBox(height: AppSpacing.md),
                 Text(
                   anime.title,
                   style: AppTypography.heading1,
                 ),
-                SizedBox(height: 8),
+                SizedBox(height: AppSpacing.sm),
                 if (anime.synopsis != null && anime.synopsis!.isNotEmpty)
                   Text(anime.synopsis!, style: AppTypography.body),
-                SizedBox(height: 16),
+                SizedBox(height: AppSpacing.md),
                 _buildDetailRow('Type', anime.type?.toString() ?? 'Unknown'),
                 _buildDetailRow(
                   'Episodes',
@@ -93,90 +94,90 @@ class AnimesDetailsPage extends StatelessWidget {
                   'Broadcast',
                   anime.broadcast?.toString() ?? 'Unknown',
                 ),
-                SizedBox(height: 16),
+                SizedBox(height: AppSpacing.md),
                 if (anime.genres.isNotEmpty) ...[
                   Text(
                     'Genres',
                     style: AppTypography.heading2,
                   ),
-                  SizedBox(height: 8),
+                  SizedBox(height: AppSpacing.sm),
                   Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.sm,
                     children: anime.genres
                         .map((genre) => Chip(label: Text(genre)))
                         .toList(),
                   ),
-                  SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.md),
                 ],
                 if (anime.producers.isNotEmpty) ...[
                   Text(
                     'Producers',
                     style: AppTypography.heading2,
                   ),
-                  SizedBox(height: 8),
+                  SizedBox(height: AppSpacing.sm),
                   Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.sm,
                     children: anime.producers
                         .map((item) => Chip(label: Text(item)))
                         .toList(),
                   ),
-                  SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.md),
                 ],
                 if (anime.licensors.isNotEmpty) ...[
                   Text(
                     'Licensors',
                     style: AppTypography.heading2,
                   ),
-                  SizedBox(height: 8),
+                  SizedBox(height: AppSpacing.sm),
                   Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.sm,
                     children: anime.licensors
                         .map((item) => Chip(label: Text(item)))
                         .toList(),
                   ),
-                  SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.md),
                 ],
                 if (anime.studios.isNotEmpty) ...[
                   Text(
                     'Studios',
                     style: AppTypography.heading2,
                   ),
-                  SizedBox(height: 8),
+                  SizedBox(height: AppSpacing.sm),
                   Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.sm,
                     children: anime.studios
                         .map((item) => Chip(label: Text(item)))
                         .toList(),
                   ),
-                  SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.md),
                 ],
                 if (anime.demographics.isNotEmpty) ...[
                   Text(
                     'Demographics',
                     style: AppTypography.heading2,
                   ),
-                  SizedBox(height: 8),
+                  SizedBox(height: AppSpacing.sm),
                   Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.sm,
                     children: anime.demographics
                         .map((item) => Chip(label: Text(item)))
                         .toList(),
                   ),
-                  SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.md),
                 ],
                 if (anime.background != null && anime.background!.isNotEmpty) ...[
                   Text(
                     'Background',
                     style: AppTypography.heading2,
                   ),
-                  SizedBox(height: 8),
+                  SizedBox(height: AppSpacing.sm),
                   Text(anime.background!, style: AppTypography.body),
-                  SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.md),
                 ],
                 BlocBuilder<CharactersCubit, CharactersState>(
                   builder: (context, state) {
@@ -197,7 +198,7 @@ class AnimesDetailsPage extends StatelessWidget {
                     );
                   },
                 ),
-                SizedBox(height: 16),
+                SizedBox(height: AppSpacing.md),
                 BlocBuilder<CharactersCubit, CharactersState>(
                   builder: (context, state) {
                     if (state is CharactersLoadingState) {
@@ -225,7 +226,7 @@ class AnimesDetailsPage extends StatelessWidget {
                                             errorBuilder: (context, error, stackTrace) => Icon(Icons.person, size: 80),
                                           )
                                         : Icon(Icons.person, size: 80),
-                                    SizedBox(height: 8),
+                                    SizedBox(height: AppSpacing.sm),
                                     Text(
                                       character.name,
                                       textAlign: TextAlign.center,
@@ -233,7 +234,7 @@ class AnimesDetailsPage extends StatelessWidget {
                                       maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
                                     ),
-                                    SizedBox(height: 4),
+                                    SizedBox(height: AppSpacing.xs),
                                     Text(
                                       character.voiceActors.isNotEmpty ? character.voiceActors.first : 'Unknown',
                                       textAlign: TextAlign.center,
@@ -251,7 +252,7 @@ class AnimesDetailsPage extends StatelessWidget {
                     return SizedBox();
                   },
                 ),
-                SizedBox(height: 16),
+                SizedBox(height: AppSpacing.md),
                 BlocBuilder<EpisodesCubit, EpisodesState>(
                   builder: (context, state) {
                     return Row(
@@ -271,7 +272,7 @@ class AnimesDetailsPage extends StatelessWidget {
                     );
                   },
                 ),
-                SizedBox(height: 16),
+                SizedBox(height: AppSpacing.md),
                 BlocBuilder<EpisodesCubit, EpisodesState>(
                   builder: (context, state) {
                     if (state is EpisodesLoadingState) {
@@ -291,13 +292,13 @@ class AnimesDetailsPage extends StatelessWidget {
                               child: Column(
                                 children: [
                                   Icon(Icons.tv, size: 80),
-                                  SizedBox(height: 8),
+                                  SizedBox(height: AppSpacing.sm),
                                   Text(
                                     'Ep ${episode.malId}',
                                     textAlign: TextAlign.center,
                                     style: AppTypography.caption.copyWith(fontWeight: FontWeight.bold),
                                   ),
-                                  SizedBox(height: 4),
+                                  SizedBox(height: AppSpacing.xs),
                                   Text(
                                     episode.title,
                                     textAlign: TextAlign.center,
@@ -305,20 +306,20 @@ class AnimesDetailsPage extends StatelessWidget {
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                   ),
-                                  SizedBox(height: 4),
+                                  SizedBox(height: AppSpacing.xs),
                                   Text(
                                     episode.aired != null && episode.aired!.isNotEmpty ? DateFormat('dd/MM/yyyy', 'pt_BR').format(DateTime.parse(episode.aired!)) : 'Unknown',
                                     textAlign: TextAlign.center,
                                     style: AppTypography.small,
                                   ),
-                                  SizedBox(height: 2),
+                                  SizedBox(height: AppSpacing.xs),
                                   Text(
                                     'Score: ${episode.score != null ? episode.score!.toDouble().toStringAsFixed(2) : 'N/A'}',
                                     textAlign: TextAlign.center,
                                     style: AppTypography.small,
                                   ),
                                   if (episode.filler || episode.recap) ...[
-                                    SizedBox(height: 2),
+                                    SizedBox(height: AppSpacing.xs),
                                     Text(
                                       episode.filler ? 'Filler' : 'Recap',
                                       textAlign: TextAlign.center,
@@ -335,7 +336,7 @@ class AnimesDetailsPage extends StatelessWidget {
                     return SizedBox();
                   },
                 ),
-                SizedBox(height: 16),
+                SizedBox(height: AppSpacing.md),
                 BlocBuilder<PicturesCubit, PicturesState>(
                   builder: (context, state) {
                     return Row(
@@ -355,7 +356,7 @@ class AnimesDetailsPage extends StatelessWidget {
                     );
                   },
                 ),
-                SizedBox(height: 16),
+                SizedBox(height: AppSpacing.md),
                 BlocBuilder<PicturesCubit, PicturesState>(
                   builder: (context, state) {
                     if (state is PicturesLoadingState) {
@@ -371,7 +372,7 @@ class AnimesDetailsPage extends StatelessWidget {
                           itemBuilder: (context, index) {
                             final picture = state.pictures[index];
                             return Padding(
-                              padding: const EdgeInsets.only(right: 8.0),
+                              padding: EdgeInsets.only(right: AppSpacing.sm),
                               child: Image.network(
                                 picture.imageUrl,
                                 width: 165,
@@ -402,7 +403,7 @@ class AnimesDetailsPage extends StatelessWidget {
 
   Widget _buildDetailRow(String label, String value) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4.0),
+      padding: EdgeInsets.symmetric(vertical: AppSpacing.xs),
       child: Row(
         children: [
           Text('$label: ', style: AppTypography.label),

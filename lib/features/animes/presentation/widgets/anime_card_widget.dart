@@ -1,4 +1,5 @@
 import 'package:first_flutter_application/core/colors/app_colors.dart';
+import 'package:first_flutter_application/core/spacing/app_spacing.dart';
 import 'package:first_flutter_application/core/typography/app_typography.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_entity.dart';
 import 'package:first_flutter_application/features/animes/presentation/widgets/anime_poster_widget.dart';
@@ -21,7 +22,7 @@ class AnimeCardWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             AnimePosterWidget(anime: anime),
-            SizedBox(height: 8),
+            SizedBox(height: AppSpacing.sm),
             Text(
               anime.title,
               textAlign: TextAlign.left,
@@ -29,11 +30,11 @@ class AnimeCardWidget extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: AppTypography.subtitle,
             ),
-            SizedBox(height: 4),
+            SizedBox(height: AppSpacing.xs),
             Row(
               children: [
                 Icon(Icons.video_library, size: 16),
-                SizedBox(width: 4),
+                SizedBox(width: AppSpacing.xs),
                 Text(
                   anime.episodes != null && anime.episodes! > 0
                       ? NumberFormat(
@@ -49,11 +50,11 @@ class AnimeCardWidget extends StatelessWidget {
                     'pt_BR',
                   ).format(anime.members ?? 0),
                 ),
-                SizedBox(width: 4),
+                SizedBox(width: AppSpacing.xs),
                 Icon(Icons.person, size: 16),
               ],
             ),
-            SizedBox(height: 4),
+            SizedBox(height: AppSpacing.xs),
             Row(
               children: [
                 Text(
@@ -75,7 +76,7 @@ class AnimeCardWidget extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(height: 4),
+            SizedBox(height: AppSpacing.xs),
             ConstrainedBox(
               constraints: BoxConstraints(maxHeight: 50),
               child: Wrap(
@@ -85,8 +86,8 @@ class AnimeCardWidget extends StatelessWidget {
                     .map(
                       (genre) => Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: 6,
-                          vertical: 4,
+                          horizontal: AppSpacing.sm,
+                          vertical: AppSpacing.xs,
                         ),
                         decoration: BoxDecoration(
                         color: AppColors.genreBadge,

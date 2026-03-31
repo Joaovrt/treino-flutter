@@ -1,4 +1,5 @@
 import 'package:first_flutter_application/core/dependencies/dependency_injection.dart';
+import 'package:first_flutter_application/core/typography/app_typography.dart';
 import 'package:first_flutter_application/core/utils/string_utils.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_filters.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/animes_cubit.dart';
@@ -73,7 +74,7 @@ class _AnimesCatalogPageState extends State<AnimesCatalogPage> {
         child: Scaffold(
           key: _scaffoldKey,
           appBar: AppBar(
-            title: Text('${StringUtils.capitalize(widget.type)} Animes', style: const TextStyle(fontWeight: FontWeight.bold)),
+            title: Text('${StringUtils.capitalize(widget.type)} Animes', style: AppTypography.heading2),
             actions: [
               IconButton(
                 icon: const Icon(Icons.filter_list),

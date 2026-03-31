@@ -1,3 +1,4 @@
+import 'package:first_flutter_application/core/spacing/app_spacing.dart';
 import 'package:first_flutter_application/core/typography/app_typography.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_filters.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/animes_seasons_filters_cubit.dart';
@@ -14,7 +15,7 @@ class AnimesSeasonsFiltersDrawer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Drawer(
       child: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: EdgeInsets.all(AppSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -22,7 +23,7 @@ class AnimesSeasonsFiltersDrawer extends StatelessWidget {
               'Filters',
               style: AppTypography.heading1,
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.md),
             BlocBuilder<AnimesSeasonsFiltersCubit, AnimesSeasonsFiltersState>(
               buildWhen: (previous, current) =>
                   previous.currentFilters.year != current.currentFilters.year,
@@ -55,7 +56,7 @@ class AnimesSeasonsFiltersDrawer extends StatelessWidget {
                 );
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.md),
             BlocBuilder<AnimesSeasonsFiltersCubit, AnimesSeasonsFiltersState>(
               buildWhen: (previous, current) =>
                   previous.currentFilters.season !=
@@ -83,7 +84,7 @@ class AnimesSeasonsFiltersDrawer extends StatelessWidget {
                 );
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.md),
             BlocBuilder<AnimesSeasonsFiltersCubit, AnimesSeasonsFiltersState>(
               buildWhen: (previous, current) =>
                   previous.currentFilters.continuing !=
@@ -105,7 +106,7 @@ class AnimesSeasonsFiltersDrawer extends StatelessWidget {
                 );
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.md),
             BlocBuilder<AnimesSeasonsFiltersCubit, AnimesSeasonsFiltersState>(
               buildWhen: (previous, current) =>
                   previous.currentFilters.type != current.currentFilters.type,
@@ -133,7 +134,7 @@ class AnimesSeasonsFiltersDrawer extends StatelessWidget {
                 );
               },
             ),
-            const SizedBox(height: 32),
+            SizedBox(height: AppSpacing.xl),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [

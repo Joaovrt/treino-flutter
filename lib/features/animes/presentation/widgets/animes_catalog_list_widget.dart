@@ -1,3 +1,4 @@
+import 'package:first_flutter_application/core/spacing/app_spacing.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/animes_state.dart';
 import 'package:first_flutter_application/features/animes/presentation/widgets/anime_card_widget.dart';
 import 'package:flutter/material.dart';
@@ -50,12 +51,12 @@ class _AnimesCatalogListWidgetState extends State<AnimesCatalogListWidget> {
           controller: _scrollController,
           slivers: [
             SliverPadding(
-              padding: const EdgeInsets.all(8.0),
+              padding: EdgeInsets.all(AppSpacing.sm),
               sliver: SliverGrid(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
-                  crossAxisSpacing: 8.0,
-                  mainAxisSpacing: 8.0,
+                  crossAxisSpacing: AppSpacing.sm,
+                  mainAxisSpacing: AppSpacing.sm,
                   mainAxisExtent: 375.0,
                 ),
                 delegate: SliverChildBuilderDelegate(
@@ -71,7 +72,7 @@ class _AnimesCatalogListWidgetState extends State<AnimesCatalogListWidget> {
               SliverToBoxAdapter(
                 child: Padding(
                   padding: EdgeInsets.only(
-                    bottom: MediaQuery.of(context).padding.bottom + 16.0,
+                    bottom: MediaQuery.of(context).padding.bottom + AppSpacing.md,
                   ),
                   child: const Center(child: CircularProgressIndicator()),
                 ),

@@ -1,3 +1,4 @@
+import 'package:first_flutter_application/core/typography/app_typography.dart';
 import 'package:first_flutter_application/core/dependencies/dependency_injection.dart';
 import 'package:first_flutter_application/core/utils/string_utils.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_filters.dart';
@@ -47,7 +48,7 @@ class AnimesPage extends StatelessWidget {
         BlocProvider.value(value: upcomingCubit),
       ],
       child: Scaffold(
-        appBar: AppBar(title: const Text('Animes', style: TextStyle(fontWeight: FontWeight.bold))),
+        appBar: AppBar(title: Text('Animes', style: AppTypography.heading2)),
         body: SafeArea(
           child: SingleChildScrollView(
             child: Column(

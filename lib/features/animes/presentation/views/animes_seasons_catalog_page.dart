@@ -1,4 +1,5 @@
 import 'package:first_flutter_application/core/dependencies/dependency_injection.dart';
+import 'package:first_flutter_application/core/typography/app_typography.dart';
 import 'package:first_flutter_application/core/utils/string_utils.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_filters.dart';
 import 'package:first_flutter_application/features/animes/domain/utils/season_utils.dart';
@@ -44,7 +45,7 @@ class _AnimesSeasonsCatalogPageState extends State<AnimesSeasonsCatalogPage> {
           key: _scaffoldKey,
           appBar: AppBar(
             title: BlocBuilder<AnimesSeasonsFiltersCubit, AnimesSeasonsFiltersState>(
-              builder: (context, state) => Text('${StringUtils.capitalize(state.appliedFilters.season.name)} ${state.appliedFilters.year} Animes', style: const TextStyle(fontWeight: FontWeight.bold)),
+              builder: (context, state) => Text('${StringUtils.capitalize(state.appliedFilters.season.name)} ${state.appliedFilters.year} Animes', style: AppTypography.heading2),
             ),
             actions: [
               IconButton(

@@ -1,3 +1,4 @@
+import 'package:first_flutter_application/core/spacing/app_spacing.dart';
 import 'package:first_flutter_application/core/typography/app_typography.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_filters.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/animes_filters_cubit.dart';
@@ -33,12 +34,12 @@ class _AnimesFiltersDrawerState extends State<AnimesFiltersDrawer> {
   Widget build(BuildContext context) {
     return Drawer(
       child: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: EdgeInsets.all(AppSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('Filters', style: AppTypography.heading1),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.md),
             Text('Search Query', style: AppTypography.label),
             BlocBuilder<AnimesFiltersCubit, AnimesFiltersState>(
               buildWhen: (previous, current) => previous.currentFilters.q != current.currentFilters.q,
@@ -57,7 +58,7 @@ class _AnimesFiltersDrawerState extends State<AnimesFiltersDrawer> {
                 );
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.md),
             BlocBuilder<AnimesFiltersCubit, AnimesFiltersState>(
               buildWhen: (previous, current) => previous.currentFilters.type != current.currentFilters.type,
               builder: (context, state) {
@@ -77,7 +78,7 @@ class _AnimesFiltersDrawerState extends State<AnimesFiltersDrawer> {
                 );
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.md),
             BlocBuilder<AnimesFiltersCubit, AnimesFiltersState>(
               buildWhen: (previous, current) => previous.currentFilters.status != current.currentFilters.status,
               builder: (context, state) {
@@ -97,7 +98,7 @@ class _AnimesFiltersDrawerState extends State<AnimesFiltersDrawer> {
                 );
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.md),
             BlocBuilder<AnimesFiltersCubit, AnimesFiltersState>(
               buildWhen: (previous, current) => previous.currentFilters.orderBy != current.currentFilters.orderBy,
               builder: (context, state) {
@@ -117,7 +118,7 @@ class _AnimesFiltersDrawerState extends State<AnimesFiltersDrawer> {
                 );
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.md),
             BlocBuilder<AnimesFiltersCubit, AnimesFiltersState>(
               buildWhen: (previous, current) => previous.currentFilters.sort != current.currentFilters.sort,
               builder: (context, state) {
@@ -137,7 +138,7 @@ class _AnimesFiltersDrawerState extends State<AnimesFiltersDrawer> {
                 );
               },
             ),
-            const SizedBox(height: 32),
+            SizedBox(height: AppSpacing.xl),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [

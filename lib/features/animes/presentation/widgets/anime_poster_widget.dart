@@ -1,4 +1,5 @@
 import 'package:first_flutter_application/core/colors/app_colors.dart';
+import 'package:first_flutter_application/core/spacing/app_spacing.dart';
 import 'package:first_flutter_application/core/typography/app_typography.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_entity.dart';
 import 'package:flutter/material.dart';
@@ -27,8 +28,8 @@ class AnimePosterWidget extends StatelessWidget {
           left: 8,
           child: Container(
             padding: EdgeInsets.symmetric(
-              horizontal: 8,
-              vertical: 4,
+              horizontal: AppSpacing.sm,
+              vertical: AppSpacing.xs,
             ),
             decoration: BoxDecoration(
               color: AppColors.typeBadge,
@@ -48,8 +49,8 @@ class AnimePosterWidget extends StatelessWidget {
           right: 8,
           child: Container(
             padding: EdgeInsets.symmetric(
-              horizontal: 8,
-              vertical: 4,
+              horizontal: AppSpacing.sm,
+              vertical: AppSpacing.xs,
             ),
             decoration: BoxDecoration(
               color: AppColors.scoreBackground,
@@ -62,7 +63,7 @@ class AnimePosterWidget extends StatelessWidget {
                   color: AppColors.accent,
                   size: 16,
                 ),
-                SizedBox(width: 4),
+                SizedBox(width: AppSpacing.xs),
                 Text(
                   anime.score != null
                       ? anime.score!.toStringAsFixed(2)
@@ -80,8 +81,8 @@ class AnimePosterWidget extends StatelessWidget {
           right: 8,
           child: Container(
             padding: EdgeInsets.symmetric(
-              horizontal: 8,
-              vertical: 4,
+              horizontal: AppSpacing.sm,
+              vertical: AppSpacing.xs,
             ),
             decoration: BoxDecoration(
               color: AppColors.rankBadge,

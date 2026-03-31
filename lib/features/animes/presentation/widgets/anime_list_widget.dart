@@ -1,3 +1,4 @@
+import 'package:first_flutter_application/core/spacing/app_spacing.dart';
 import 'package:first_flutter_application/core/typography/app_typography.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/animes_state.dart';
 import 'package:first_flutter_application/features/animes/presentation/widgets/anime_card_widget.dart';
@@ -14,7 +15,7 @@ class AnimeListWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final header = Padding(
-      padding: EdgeInsets.only(left: 10, right: 5, top: 8, bottom: 8),
+      padding: EdgeInsets.only(left: AppSpacing.md, right: AppSpacing.xs, top: AppSpacing.sm, bottom: AppSpacing.sm),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -86,9 +87,9 @@ class AnimeListWidget extends StatelessWidget {
         height: 375,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
-          padding: EdgeInsets.symmetric(horizontal: 10),
+          padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
           itemCount: loadedState.animes.length,
-          separatorBuilder: (context, index) => SizedBox(width: 10),
+          separatorBuilder: (context, index) => SizedBox(width: AppSpacing.md),
           itemBuilder: (context, index) {
             final anime = loadedState.animes[index];
             return AnimeCardWidget(anime: anime);
