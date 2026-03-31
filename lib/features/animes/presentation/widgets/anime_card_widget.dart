@@ -1,4 +1,5 @@
 import 'package:first_flutter_application/core/colors/app_colors.dart';
+import 'package:first_flutter_application/core/radius/app_radius.dart';
 import 'package:first_flutter_application/core/spacing/app_spacing.dart';
 import 'package:first_flutter_application/core/typography/app_typography.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_entity.dart';
@@ -92,7 +93,7 @@ class AnimeCardWidget extends StatelessWidget {
                         decoration: BoxDecoration(
                         color: AppColors.genreBadge,
                           borderRadius: BorderRadius.circular(
-                            8,
+                            AppRadius.sm,
                           ),
                         ),
                         child: Text(

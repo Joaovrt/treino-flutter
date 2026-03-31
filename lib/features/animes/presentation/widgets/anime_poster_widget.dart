@@ -1,4 +1,5 @@
 import 'package:first_flutter_application/core/colors/app_colors.dart';
+import 'package:first_flutter_application/core/radius/app_radius.dart';
 import 'package:first_flutter_application/core/spacing/app_spacing.dart';
 import 'package:first_flutter_application/core/typography/app_typography.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_entity.dart';
@@ -15,7 +16,7 @@ class AnimePosterWidget extends StatelessWidget {
     return Stack(
       children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.sm),
           child: Image.network(
             anime.image,
             height: 220,
@@ -24,8 +25,8 @@ class AnimePosterWidget extends StatelessWidget {
           ),
         ),
         Positioned(
-          top: 8,
-          left: 8,
+          top: AppSpacing.sm,
+          left: AppSpacing.sm,
           child: Container(
             padding: EdgeInsets.symmetric(
               horizontal: AppSpacing.sm,
@@ -33,7 +34,7 @@ class AnimePosterWidget extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               color: AppColors.typeBadge,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.md),
             ),
             child: Text(
               anime.type?.toString().toUpperCase() ?? '',
@@ -45,8 +46,8 @@ class AnimePosterWidget extends StatelessWidget {
           ),
         ),
         Positioned(
-          top: 8,
-          right: 8,
+          top: AppSpacing.sm,
+          right: AppSpacing.sm,
           child: Container(
             padding: EdgeInsets.symmetric(
               horizontal: AppSpacing.sm,
@@ -54,7 +55,7 @@ class AnimePosterWidget extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               color: AppColors.scoreBackground,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.md),
             ),
             child: Row(
               children: [
@@ -77,8 +78,8 @@ class AnimePosterWidget extends StatelessWidget {
           ),
         ),
         Positioned(
-          top: 40,
-          right: 8,
+          top: AppSpacing.xxl,
+          right: AppSpacing.sm,
           child: Container(
             padding: EdgeInsets.symmetric(
               horizontal: AppSpacing.sm,
@@ -86,7 +87,7 @@ class AnimePosterWidget extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               color: AppColors.rankBadge,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.md),
             ),
             child: Text(
               anime.rank != null
