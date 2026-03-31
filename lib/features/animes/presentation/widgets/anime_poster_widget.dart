@@ -1,3 +1,4 @@
+import 'package:first_flutter_application/core/colors/app_colors.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -29,7 +30,7 @@ class AnimePosterWidget extends StatelessWidget {
               vertical: 4,
             ),
             decoration: BoxDecoration(
-              color: Colors.blue.withValues(alpha: 0.8),
+              color: AppColors.typeBadge,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Text(
@@ -51,14 +52,14 @@ class AnimePosterWidget extends StatelessWidget {
               vertical: 4,
             ),
             decoration: BoxDecoration(
-              color: Colors.black.withValues(alpha: 0.7),
+              color: AppColors.scoreBackground,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
               children: [
                 Icon(
                   Icons.star,
-                  color: Colors.yellow,
+                  color: AppColors.starColor,
                   size: 16,
                 ),
                 SizedBox(width: 4),
@@ -84,7 +85,7 @@ class AnimePosterWidget extends StatelessWidget {
               vertical: 4,
             ),
             decoration: BoxDecoration(
-              color: Colors.red.withValues(alpha: 0.8),
+              color: AppColors.rankBadge,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Text(

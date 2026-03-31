@@ -1,3 +1,4 @@
+import 'package:first_flutter_application/core/colors/app_colors.dart';
 import 'package:first_flutter_application/core/dependencies/dependency_injection.dart';
 import 'package:first_flutter_application/core/router/router.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +21,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp.router(
       routerConfig: router,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
         useMaterial3: true,
       ),
     );

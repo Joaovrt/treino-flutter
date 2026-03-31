@@ -1,3 +1,4 @@
+import 'package:first_flutter_application/core/colors/app_colors.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/pictures_cubit.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/pictures_state.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_entity.dart';
@@ -320,7 +321,7 @@ class AnimesDetailsPage extends StatelessWidget {
                                     Text(
                                       episode.filler ? 'Filler' : 'Recap',
                                       textAlign: TextAlign.center,
-                                      style: TextStyle(fontSize: 10, color: Colors.grey),
+                                      style: TextStyle(fontSize: 10, color: AppColors.textMuted),
                                     ),
                                   ],
                                 ],
@@ -378,7 +379,7 @@ class AnimesDetailsPage extends StatelessWidget {
                                 errorBuilder: (context, error, stackTrace) => Container(
                                   width: 165,
                                   height: 220,
-                                  color: Colors.grey,
+                                  color: AppColors.textMuted,
                                   child: Icon(Icons.image_not_supported),
                                 ),
                               ),

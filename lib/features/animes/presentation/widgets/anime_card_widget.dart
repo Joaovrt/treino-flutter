@@ -1,3 +1,4 @@
+import 'package:first_flutter_application/core/colors/app_colors.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_entity.dart';
 import 'package:first_flutter_application/features/animes/presentation/widgets/anime_poster_widget.dart';
 import 'package:flutter/material.dart';
@@ -65,7 +66,7 @@ class AnimeCardWidget extends StatelessWidget {
                       : '?',
                   style: TextStyle(
                     fontSize: 12,
-                    color: Colors.grey[600],
+                    color: AppColors.textSecondary,
                   ),
                 ),
                 Spacer(),
@@ -73,7 +74,7 @@ class AnimeCardWidget extends StatelessWidget {
                   anime.status?.toString() ?? '',
                   style: TextStyle(
                     fontSize: 12,
-                    color: Colors.grey[600],
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ],
@@ -92,9 +93,7 @@ class AnimeCardWidget extends StatelessWidget {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.green.withValues(
-                            alpha: 0.8,
-                          ),
+                        color: AppColors.genreBadge,
                           borderRadius: BorderRadius.circular(
                             8,
                           ),
