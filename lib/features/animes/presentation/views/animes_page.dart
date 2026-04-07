@@ -7,14 +7,18 @@ import 'package:first_flutter_application/features/animes/presentation/cubits/an
 import 'package:first_flutter_application/features/animes/presentation/cubits/animes_seasons_cubit.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/animes_state.dart';
 import 'package:first_flutter_application/features/animes/presentation/widgets/anime_list_widget.dart';
+import 'package:first_flutter_application/core/auth/presentation/cubits/auth_cubit.dart';
+import 'package:first_flutter_application/core/auth/presentation/cubits/auth_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class AnimesPage extends StatelessWidget {
   const AnimesPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final authCubit = getIt<AuthCubit>();
     final trendingCubit = getIt<AnimesCubit>()..fetchAnimes(AnimeFilters(
       status: AnimeStatus.airing,
       orderBy: AnimeOrderBy.score,
@@ -41,6 +45,7 @@ class AnimesPage extends StatelessWidget {
 
     return MultiBlocProvider(
       providers: [
+        BlocProvider.value(value: authCubit),
         BlocProvider.value(value: trendingCubit),
         BlocProvider.value(value: seasonsCubit),
         BlocProvider.value(value: topCubit),
@@ -48,7 +53,26 @@ class AnimesPage extends StatelessWidget {
         BlocProvider.value(value: upcomingCubit),
       ],
       child: Scaffold(
-        appBar: AppBar(title: Text('Animes', style: AppTypography.heading2)),
+        appBar: AppBar(
+          title: Text('Animes', style: AppTypography.heading2),
+          actions: [
+            BlocBuilder<AuthCubit, AuthState>(
+              builder: (context, state) {
+                if (state is Authenticated) {
+                  return IconButton(
+                    icon: const Icon(Icons.logout),
+                    onPressed: () => authCubit.logout(),
+                  );
+                } else {
+                  return IconButton(
+                    icon: const Icon(Icons.login),
+                    onPressed: () => context.push('/login'),
+                  );
+                }
+              },
+            ),
+          ],
+        ),
         body: SafeArea(
           child: SingleChildScrollView(
             child: Column(

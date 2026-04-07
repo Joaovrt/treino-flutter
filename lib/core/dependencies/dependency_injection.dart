@@ -1,5 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:first_flutter_application/core/api/api_client.dart';
+import 'package:first_flutter_application/core/api/api_auth_interceptor.dart';
+import 'package:first_flutter_application/core/auth/domain/usecases/login_auth_usecase.dart';
+import 'package:first_flutter_application/core/storage/secure_storage.dart';
 import 'package:first_flutter_application/features/animes/data/datasources/animes_remote_datasource.dart';
 import 'package:first_flutter_application/features/animes/data/repositories/animes_repository_impl.dart';
 import 'package:first_flutter_application/features/animes/domain/repositories/animes_repository.dart';
@@ -13,12 +16,27 @@ import 'package:first_flutter_application/features/animes/presentation/cubits/an
 import 'package:first_flutter_application/features/animes/presentation/cubits/characters_cubit.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/episodes_cubit.dart';
 import 'package:first_flutter_application/features/animes/presentation/cubits/pictures_cubit.dart';
+import 'package:first_flutter_application/features/user/data/datasources/user_remote_datasource.dart';
+import 'package:first_flutter_application/features/user/data/repositories/user_repository_impl.dart';
+import 'package:first_flutter_application/features/user/domain/repositories/user_repository.dart';
+import 'package:first_flutter_application/features/user/domain/usecases/login_usecase.dart';
+import 'package:first_flutter_application/features/user/domain/usecases/register_usecase.dart';
+import 'package:first_flutter_application/core/auth/domain/usecases/check_auth_usecase.dart';
+import 'package:first_flutter_application/core/auth/domain/usecases/logout_auth_usecase.dart';
+import 'package:first_flutter_application/features/user/presentation/cubits/login_cubit.dart';
+import 'package:first_flutter_application/features/user/presentation/cubits/register_cubit.dart';
+import 'package:first_flutter_application/core/auth/presentation/cubits/auth_cubit.dart';
+import 'package:first_flutter_application/core/database/user_dao.dart';
 import 'package:get_it/get_it.dart';
 
 final getIt = GetIt.instance;
 
 void setup(){
-  getIt.registerSingleton<ApiClient>(ApiClient());
+  getIt.registerLazySingleton<UserDao>(() => UserDao());
+  getIt.registerLazySingleton<UserRemoteDatasource>(() => UserRemoteDatasource(getIt<UserDao>()));
+  getIt.registerLazySingleton<SecureStorage>(() => SecureStorage());
+  getIt.registerLazySingleton<ApiAuthInterceptor>(() => ApiAuthInterceptor(getIt<SecureStorage>()));
+  getIt.registerSingleton<ApiClient>(ApiClient(getIt<ApiAuthInterceptor>()));
   getIt.registerSingleton<Dio>(getIt<ApiClient>().getDio());
   getIt.registerLazySingleton<AnimesRemoteDatasource>(()=> AnimesRemoteDatasource(dio: getIt<Dio>()));
   getIt.registerLazySingleton<AnimesRepository>(()=> AnimesRepositoryImpl(remoteDatasource: getIt<AnimesRemoteDatasource>()));
@@ -32,4 +50,13 @@ void setup(){
   getIt.registerFactory<CharactersCubit>(() => CharactersCubit(getAnimesCharactersUseCase: getIt<GetAnimesCharactersUseCase>()));
   getIt.registerFactory<EpisodesCubit>(() => EpisodesCubit(getAnimesEpisodesUseCase: getIt<GetAnimesEpisodesUseCase>()));
   getIt.registerFactory<PicturesCubit>(() => PicturesCubit(getAnimesPicturesUseCase: getIt<GetAnimesPicturesUseCase>()));
+  getIt.registerLazySingleton<CheckAuthUsecase>(() => CheckAuthUsecase(getIt<SecureStorage>()));
+  getIt.registerLazySingleton<LogoutAuthUsecase>(() => LogoutAuthUsecase(getIt<SecureStorage>()));
+  getIt.registerLazySingleton<LoginAuthUsecase>(() => LoginAuthUsecase(getIt<SecureStorage>()));
+  getIt.registerSingleton<AuthCubit>(AuthCubit(getIt<CheckAuthUsecase>(), getIt<LogoutAuthUsecase>(), getIt<LoginAuthUsecase>()));
+  getIt.registerLazySingleton<UserRepository>(() => UserRepositoryImpl(getIt<UserRemoteDatasource>(), getIt<AuthCubit>()));
+  getIt.registerLazySingleton<LoginUsecase>(() => LoginUsecase(getIt<UserRepository>()));
+  getIt.registerLazySingleton<RegisterUsecase>(() => RegisterUsecase(getIt<UserRepository>()));
+  getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt<LoginUsecase>()));
+  getIt.registerFactory<RegisterCubit>(() => RegisterCubit(getIt<RegisterUsecase>()));
 }

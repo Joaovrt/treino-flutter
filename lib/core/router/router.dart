@@ -4,6 +4,8 @@ import 'package:first_flutter_application/features/animes/presentation/views/ani
 import 'package:first_flutter_application/features/animes/presentation/views/animes_seasons_catalog_page.dart';
 import 'package:first_flutter_application/features/animes/presentation/views/animes_details_page.dart';
 import 'package:first_flutter_application/features/animes/domain/entities/anime_entity.dart';
+import 'package:first_flutter_application/features/user/presentation/views/login_page.dart';
+import 'package:first_flutter_application/features/user/presentation/views/register_page.dart';
 
 final GoRouter router = GoRouter(
   routes: [
@@ -22,6 +24,14 @@ final GoRouter router = GoRouter(
     GoRoute(
       path: '/anime-details',
       builder: (context, state) => AnimesDetailsPage(anime: state.extra as AnimeEntity),
+    ),
+    GoRoute(
+      path: '/login',
+      builder: (context, state) => const LoginPage(),
+    ),
+    GoRoute(
+      path: '/register',
+      builder: (context, state) => const RegisterPage(),
     ),
   ],
 );
